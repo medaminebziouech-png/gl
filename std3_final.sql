@@ -29,7 +29,7 @@ CREATE TABLE terrain (
     CONSTRAINT chk_terrain_capacite CHECK (capacite > 0),
     CONSTRAINT chk_terrain_horaires CHECK (heure_fermeture > heure_ouverture),
     CONSTRAINT chk_terrain_duree CHECK (duree_creneau IN (60, 90))
-) ENGINE=InnoDB;
+)
 
 -- 3. TARIF
 CREATE TABLE tarif (
@@ -42,14 +42,14 @@ CREATE TABLE tarif (
         REFERENCES terrain(id) ON DELETE RESTRICT,
     CONSTRAINT uq_tarif UNIQUE (id_terrain, type_jour, tranche),
     CONSTRAINT chk_tarif_prix CHECK (prix > 0)
-) ENGINE=InnoDB;
+) 
 
 -- 4. PARAMETRE (regles de gestion modifiables ; table de configuration sans lien)
 CREATE TABLE parametre (
     cle VARCHAR(50) PRIMARY KEY,
     valeur VARCHAR(50) NOT NULL,
     description VARCHAR(150)
-) ENGINE=InnoDB;
+) 
 
 -- 5. CRENEAU
 CREATE TABLE creneau (
@@ -66,7 +66,7 @@ CREATE TABLE creneau (
     CONSTRAINT uq_creneau UNIQUE (id_terrain, date_creneau, heure_debut),
     CONSTRAINT chk_creneau_heures CHECK (heure_fin > heure_debut),
     INDEX idx_creneau_recherche (id_terrain, date_creneau, statut)
-) ENGINE=InnoDB;
+) 
 
 -- 6. RESERVATION
 CREATE TABLE reservation (
@@ -85,7 +85,7 @@ CREATE TABLE reservation (
     -- reservation active (EN_ATTENTE ou CONFIRMEE). NULL = non active.
     creneau_actif INT GENERATED ALWAYS AS (
         CASE WHEN statut IN ('EN_ATTENTE','CONFIRMEE') THEN id_creneau ELSE NULL END
-    ) STORED,
+    )
 
     CONSTRAINT fk_reservation_client FOREIGN KEY (id_client)
         REFERENCES utilisateur(id) ON DELETE RESTRICT,
@@ -98,7 +98,7 @@ CREATE TABLE reservation (
     INDEX idx_reservation_client (id_client),
     INDEX idx_reservation_statut (statut),
     INDEX idx_reservation_creneau (id_creneau)
-) ENGINE=InnoDB;
+)
 
 -- 7. OPTION PAYANTE
 CREATE TABLE option_payante (
@@ -106,7 +106,7 @@ CREATE TABLE option_payante (
     libelle VARCHAR(60) NOT NULL UNIQUE,
     prix DECIMAL(10,2) NOT NULL,
     CONSTRAINT chk_option_prix CHECK (prix >= 0)
-) ENGINE=InnoDB;
+)
 -- 8. RESERVATION_OPTION (association plusieurs-a-plusieurs)
 CREATE TABLE reservation_option (
     id_reservation INT NOT NULL,
@@ -120,7 +120,7 @@ CREATE TABLE reservation_option (
         REFERENCES option_payante(id) ON DELETE RESTRICT,
     CONSTRAINT chk_ro_quantite CHECK (quantite > 0),
     CONSTRAINT chk_ro_prix CHECK (prix_unitaire >= 0)
-) ENGINE=InnoDB;
+)
 -- 9. PAIEMENT
 CREATE TABLE paiement (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -133,7 +133,7 @@ CREATE TABLE paiement (
         REFERENCES reservation(id) ON DELETE RESTRICT,
     CONSTRAINT chk_paiement_montant CHECK (montant >= 0),
     INDEX idx_paiement_reservation (id_reservation)
-) ENGINE=InnoDB;
+)
 -- 10. ANNULATION
 CREATE TABLE annulation (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -145,8 +145,7 @@ CREATE TABLE annulation (
     CONSTRAINT fk_annulation_reservation FOREIGN KEY (id_reservation)
         REFERENCES reservation(id) ON DELETE RESTRICT,
     CONSTRAINT chk_annulation_montant CHECK (montant_rembourse >= 0)
-) ENGINE=InnoDB;
-
+)
 -- 11. NOTIFICATION
 CREATE TABLE notification (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -157,7 +156,7 @@ CREATE TABLE notification (
     CONSTRAINT fk_notification_utilisateur FOREIGN KEY (id_utilisateur)
         REFERENCES utilisateur(id) ON DELETE CASCADE,
     INDEX idx_notification_utilisateur (id_utilisateur, lue)
-) ENGINE=InnoDB;
+)
 
 -- 12. JOURNAL (tracabilite : annulation, remboursement, blocage de compte)
 CREATE TABLE journal (
@@ -169,9 +168,7 @@ CREATE TABLE journal (
     CONSTRAINT fk_journal_utilisateur FOREIGN KEY (id_utilisateur)
         REFERENCES utilisateur(id) ON DELETE SET NULL,
     INDEX idx_journal_action (action, date_action)
-) ENGINE=InnoDB;
-
--- DEMONSTRATION
+) -- DEMONSTRATION
 
 
 INSERT INTO utilisateur (nom, prenom, email, mot_de_passe_hash, telephone, role) VALUES
@@ -226,10 +223,9 @@ INSERT INTO creneau (id_terrain, date_creneau, heure_debut, heure_fin) VALUES
 (2, '2026-12-05', '19:00:00', '20:00:00'),
 (3, '2026-12-06', '10:00:00', '11:00:00');
 
--- Reservations de demonstration (utilisateurs : 2 = Sami, 3 = Karim)
+-- Reservations de demonstration 
 
--- Reservation 1 : CONFIRMEE - Terrain Synthetique 1, samedi 19h (WEEKEND/SOIR = 100)
---                 + Eclairage 30 + Arbitre 25 = 155 DT, payee par carte
+-- Reservation 1 :
 INSERT INTO reservation (id, code, id_client, id_creneau, statut, montant_total, date_creation) VALUES
 (1, 'R7K2M9QX', 2, 2, 'CONFIRMEE', 155.00, '2026-11-25 14:30:00');
 INSERT INTO reservation_option (id_reservation, id_option, quantite, prix_unitaire) VALUES
@@ -270,11 +266,8 @@ INSERT INTO notification (id_utilisateur, message) VALUES
 INSERT INTO journal (id_utilisateur, action, details, date_action) VALUES
 (2, 'ANNULATION',      'Reservation RZ3X5P9C annulee par le client',          '2026-11-27 10:00:00'),
 (2, 'REMBOURSEMENT',   'Reservation RZ3X5P9C : 160.00 DT rembourses (100 %)', '2026-11-27 10:00:00'),
-(1, 'BLOCAGE_CRENEAU', 'Creneau 5 bloque (maintenance)',                      '2026-11-27 11:00:00');
-
-
+(1, 'BLOCAGE_CRENEAU', 'Creneau 5 bloque (maintenance)',                     ,'2026-11-27 11:00:00');
 SHOW TABLES;   
-
 SELECT * FROM utilisateur;
 SELECT * FROM terrain;
 SELECT * FROM tarif;
