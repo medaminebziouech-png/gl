@@ -84,7 +84,7 @@ CREATE TABLE reservation (
     
     creneau_actif INT GENERATED ALWAYS AS (
         CASE WHEN statut IN ('EN_ATTENTE','CONFIRMEE') THEN id_creneau ELSE NULL END
-    )stored,
+    )STORED,
 
     CONSTRAINT fk_reservation_client FOREIGN KEY (id_client)
         REFERENCES utilisateur(id) ON DELETE RESTRICT,
@@ -119,7 +119,7 @@ CREATE TABLE reservation_option (
         REFERENCES option_payante(id) ON DELETE RESTRICT,
     CONSTRAINT chk_ro_quantite CHECK (quantite > 0),
     CONSTRAINT chk_ro_prix CHECK (prix_unitaire >= 0)
-)
+);
 -- 9. PAIEMENT
 CREATE TABLE paiement (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -265,7 +265,7 @@ INSERT INTO notification (id_utilisateur, message) VALUES
 INSERT INTO journal (id_utilisateur, action, details, date_action) VALUES
 (2, 'ANNULATION',      'Reservation RZ3X5P9C annulee par le client',          '2026-11-27 10:00:00'),
 (2, 'REMBOURSEMENT',   'Reservation RZ3X5P9C : 160.00 DT rembourses (100 %)', '2026-11-27 10:00:00'),
-(1, 'BLOCAGE_CRENEAU', 'Creneau 5 bloque (maintenance)',                      ,'2026-11-27 11:00:00');
+(1, 'BLOCAGE_CRENEAU', 'Creneau 5 bloque (maintenance)', '2026-11-27 11:00:00');
 SHOW TABLES;   
 SELECT * FROM utilisateur;
 SELECT * FROM terrain;
