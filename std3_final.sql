@@ -272,10 +272,8 @@ INSERT INTO journal (id_utilisateur, action, details, date_action) VALUES
 (2, 'REMBOURSEMENT',   'Reservation RZ3X5P9C : 160.00 DT rembourses (100 %)', '2026-11-27 10:00:00'),
 (1, 'BLOCAGE_CRENEAU', 'Creneau 5 bloque (maintenance)',                      '2026-11-27 11:00:00');
 
--- ============================================================
--- VERIFICATION
--- ============================================================
-SHOW TABLES;   -- 12 tables attendues
+
+SHOW TABLES;   
 
 SELECT * FROM utilisateur;
 SELECT * FROM terrain;
