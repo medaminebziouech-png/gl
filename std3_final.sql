@@ -14,7 +14,7 @@ CREATE TABLE utilisateur (
     role ENUM('CLIENT','AGENT','ADMIN') NOT NULL DEFAULT 'CLIENT',
     actif BOOLEAN NOT NULL DEFAULT TRUE,
     date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-)
+);
 
 -- 2. TERRAIN
 CREATE TABLE terrain (
@@ -29,7 +29,7 @@ CREATE TABLE terrain (
     CONSTRAINT chk_terrain_capacite CHECK (capacite > 0),
     CONSTRAINT chk_terrain_horaires CHECK (heure_fermeture > heure_ouverture),
     CONSTRAINT chk_terrain_duree CHECK (duree_creneau IN (60, 90))
-)
+);
 
 -- 3. TARIF
 CREATE TABLE tarif (
@@ -42,14 +42,14 @@ CREATE TABLE tarif (
         REFERENCES terrain(id) ON DELETE RESTRICT,
     CONSTRAINT uq_tarif UNIQUE (id_terrain, type_jour, tranche),
     CONSTRAINT chk_tarif_prix CHECK (prix > 0)
-) 
+) ;
 
 -- 4. PARAMETRE (regles de gestion modifiables ; table de configuration sans lien)
 CREATE TABLE parametre (
     cle VARCHAR(50) PRIMARY KEY,
     valeur VARCHAR(50) NOT NULL,
     description VARCHAR(150)
-) 
+) ;
 
 -- 5. CRENEAU
 CREATE TABLE creneau (
@@ -66,7 +66,7 @@ CREATE TABLE creneau (
     CONSTRAINT uq_creneau UNIQUE (id_terrain, date_creneau, heure_debut),
     CONSTRAINT chk_creneau_heures CHECK (heure_fin > heure_debut),
     INDEX idx_creneau_recherche (id_terrain, date_creneau, statut)
-) 
+); 
 
 -- 6. RESERVATION
 CREATE TABLE reservation (
@@ -85,7 +85,7 @@ CREATE TABLE reservation (
     -- reservation active (EN_ATTENTE ou CONFIRMEE). NULL = non active.
     creneau_actif INT GENERATED ALWAYS AS (
         CASE WHEN statut IN ('EN_ATTENTE','CONFIRMEE') THEN id_creneau ELSE NULL END
-    )
+    );
 
     CONSTRAINT fk_reservation_client FOREIGN KEY (id_client)
         REFERENCES utilisateur(id) ON DELETE RESTRICT,
@@ -98,7 +98,7 @@ CREATE TABLE reservation (
     INDEX idx_reservation_client (id_client),
     INDEX idx_reservation_statut (statut),
     INDEX idx_reservation_creneau (id_creneau)
-)
+);
 
 -- 7. OPTION PAYANTE
 CREATE TABLE option_payante (
@@ -106,7 +106,7 @@ CREATE TABLE option_payante (
     libelle VARCHAR(60) NOT NULL UNIQUE,
     prix DECIMAL(10,2) NOT NULL,
     CONSTRAINT chk_option_prix CHECK (prix >= 0)
-)
+);
 -- 8. RESERVATION_OPTION (association plusieurs-a-plusieurs)
 CREATE TABLE reservation_option (
     id_reservation INT NOT NULL,
@@ -133,7 +133,7 @@ CREATE TABLE paiement (
         REFERENCES reservation(id) ON DELETE RESTRICT,
     CONSTRAINT chk_paiement_montant CHECK (montant >= 0),
     INDEX idx_paiement_reservation (id_reservation)
-)
+);
 -- 10. ANNULATION
 CREATE TABLE annulation (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -145,7 +145,7 @@ CREATE TABLE annulation (
     CONSTRAINT fk_annulation_reservation FOREIGN KEY (id_reservation)
         REFERENCES reservation(id) ON DELETE RESTRICT,
     CONSTRAINT chk_annulation_montant CHECK (montant_rembourse >= 0)
-)
+);
 -- 11. NOTIFICATION
 CREATE TABLE notification (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -156,7 +156,7 @@ CREATE TABLE notification (
     CONSTRAINT fk_notification_utilisateur FOREIGN KEY (id_utilisateur)
         REFERENCES utilisateur(id) ON DELETE CASCADE,
     INDEX idx_notification_utilisateur (id_utilisateur, lue)
-)
+);
 
 -- 12. JOURNAL (tracabilite : annulation, remboursement, blocage de compte)
 CREATE TABLE journal (
@@ -168,7 +168,7 @@ CREATE TABLE journal (
     CONSTRAINT fk_journal_utilisateur FOREIGN KEY (id_utilisateur)
         REFERENCES utilisateur(id) ON DELETE SET NULL,
     INDEX idx_journal_action (action, date_action)
-) -- DEMONSTRATION
+); -- DEMONSTRATION
 
 
 INSERT INTO utilisateur (nom, prenom, email, mot_de_passe_hash, telephone, role) VALUES
