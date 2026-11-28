@@ -171,11 +171,8 @@ CREATE TABLE journal (
     INDEX idx_journal_action (action, date_action)
 ) ENGINE=InnoDB;
 
--- ============================================================
 -- DEMONSTRATION
--- (identifiants de connexion : voir le manuel d'utilisation)
--- Format des hashes : sel(hex):SHA-256(sel + mot de passe), cf. PasswordUtil
--- ============================================================
+
 
 INSERT INTO utilisateur (nom, prenom, email, mot_de_passe_hash, telephone, role) VALUES
 ('Admin',    'Principal', 'admin@stade.tn',  'b00691f74a426d4c5d3e9370908fc534:c22ec01f8cce056d7fe76573ba8dcdd5c626d6f9a9de2a76cd0c8443eaf934ff', '22111222', 'ADMIN'),
