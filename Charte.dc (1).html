@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Charte graphique et liste des écrans</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F2EA;color:#0F2A1D;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;letter-spacing:-0.01em}
+p{margin:0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #D9D5C6;font-size:14px;vertical-align:top}
+th{font-weight:600;color:#55604F}
+</style>
+</helmet>
+<div style="max-width:1280px;margin:0 auto;padding:48px;display:flex;flex-direction:column;gap:40px">
+
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <p style="color:#0F5A36;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase">Membre B · Interface et espace client</p>
+    <h1 style="font-size:44px">Charte graphique et liste des écrans</h1>
+    <p style="color:#55604F;max-width:720px">Application de réservation d'un stade privé. Les couleurs, la typographie et les états des créneaux utilisés dans le prototype, puis la correspondance entre chaque écran, les besoins du cahier des charges et les cas d'utilisation.</p>
+  </header>
+
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <h2 style="font-size:26px">Couleurs</h2>
+    <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:16px">
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #D9D5C6;background:#fff"><div style="height:88px;background:#0F2A1D"></div><div style="padding:12px 14px"><strong>Vert nuit</strong><p style="color:#55604F;font-size:13px">#0F2A1D · texte, en-tête, créneaux bloqués</p></div></div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #D9D5C6;background:#fff"><div style="height:88px;background:#17794A"></div><div style="padding:12px 14px"><strong>Vert pelouse</strong><p style="color:#55604F;font-size:13px">#17794A · actions principales, créneaux libres</p></div></div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #D9D5C6;background:#fff"><div style="height:88px;background:#C8F169"></div><div style="padding:12px 14px"><strong>Citron vert</strong><p style="color:#55604F;font-size:13px">#C8F169 · accent sur fond sombre</p></div></div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #D9D5C6;background:#fff"><div style="height:88px;background:#F4F2EA;border-bottom:1px solid #D9D5C6"></div><div style="padding:12px 14px"><strong>Papier</strong><p style="color:#55604F;font-size:13px">#F4F2EA · fond de l'application</p></div></div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #D9D5C6;background:#fff"><div style="height:88px;background:#FFF0D0"></div><div style="padding:12px 14px"><strong>Ambre</strong><p style="color:#55604F;font-size:13px">#FFF0D0 + texte #7A4700 · verrou de 10 min, alertes</p></div></div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #D9D5C6;background:#fff"><div style="height:88px;background:#B3261E"></div><div style="padding:12px 14px"><strong>Rouge</strong><p style="color:#55604F;font-size:13px">#B3261E · erreurs, annulation</p></div></div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #D9D5C6;background:#fff"><div style="height:88px;background:#DDF3E5"></div><div style="padding:12px 14px"><strong>Menthe</strong><p style="color:#55604F;font-size:13px">#DDF3E5 · statut confirmé</p></div></div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #D9D5C6;background:#fff"><div style="height:88px;background:#55604F"></div><div style="padding:12px 14px"><strong>Gris vert</strong><p style="color:#55604F;font-size:13px">#55604F · texte secondaire (6,6 : 1 sur blanc)</p></div></div>
+    </div>
+  </section>
+
+  <section style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px">
+    <div style="background:#fff;border:1px solid #D9D5C6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px">
+      <h2 style="font-size:26px">Typographie</h2>
+      <div><p style="color:#55604F;font-size:13px">Titres · Space Grotesk 700</p><p style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;line-height:1.1">Réservez votre créneau</p></div>
+      <div><p style="color:#55604F;font-size:13px">Sous-titres · Space Grotesk 600, 20 px</p><p style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px">Terrain 7 contre 7</p></div>
+      <div><p style="color:#55604F;font-size:13px">Texte · Inter 400, 15 px</p><p>Annulation gratuite jusqu'à 24 h avant le début du créneau.</p></div>
+      <div><p style="color:#55604F;font-size:13px">Code de réservation · Space Grotesk 700, espacé</p><p style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;letter-spacing:.08em">R7K2M9QX</p></div>
+    </div>
+    <div style="background:#fff;border:1px solid #D9D5C6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px">
+      <h2 style="font-size:26px">Boutons</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <span style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:#17794A;color:#fff;font-weight:600">Principal</span>
+        <span style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;border:1.5px solid #0F2A1D;font-weight:600">Secondaire</span>
+        <span style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;border:1.5px solid #B3261E;color:#B3261E;font-weight:600">Annuler</span>
+        <span style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:#B3261E;color:#fff;font-weight:600">Confirmer l'annulation</span>
+      </div>
+      <p style="color:#55604F;font-size:14px">Toutes les zones cliquables font au moins 44 px de haut. Le focus clavier est un contour sombre de 3 px.</p>
+      <h3 style="font-size:18px;margin-top:6px">Statuts de réservation</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <span style="padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#DDF3E5;color:#0F5A36">Confirmée</span>
+        <span style="padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#E7E4D8;color:#3F4A3C">Terminée</span>
+        <span style="padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#FBE9E7;color:#8C1D17">Annulée</span>
+        <span style="padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#FFF0D0;color:#7A4700">Verrouillé · 09:41</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <h2 style="font-size:26px">États d'un créneau</h2>
+    <p style="color:#55604F;max-width:760px">Chaque état se distingue par sa forme et son texte, pas seulement par sa couleur : un client daltonien lit la grille sans effort.</p>
+    <div style="display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:12px">
+      <div style="display:flex;flex-direction:column;gap:2px;min-height:84px;padding:12px 14px;border-radius:12px;border:1.5px solid #17794A;background:#fff"><strong style="font-family:'Space Grotesk',sans-serif;font-size:17px">18:00 – 19:00</strong><span style="font-size:13px;color:#0F5A36;font-weight:600">Libre</span></div>
+      <div style="display:flex;flex-direction:column;gap:2px;min-height:84px;padding:12px 14px;border-radius:12px;border:1.5px solid #17794A;background:#17794A;color:#fff"><strong style="font-family:'Space Grotesk',sans-serif;font-size:17px">19:00 – 20:00</strong><span style="font-size:13px;font-weight:600">Sélectionné</span></div>
+      <div style="display:flex;flex-direction:column;gap:2px;min-height:84px;padding:12px 14px;border-radius:12px;border:1.5px solid #D9D5C6;background:repeating-linear-gradient(135deg,#ECE9DD,#ECE9DD 6px,#E0DCCD 6px,#E0DCCD 12px);color:#4A5445"><strong style="font-family:'Space Grotesk',sans-serif;font-size:17px">20:00 – 21:00</strong><span style="font-size:13px;font-weight:600">Complet</span></div>
+      <div style="display:flex;flex-direction:column;gap:2px;min-height:84px;padding:12px 14px;border-radius:12px;border:1.5px solid #0F2A1D;background:#0F2A1D;color:#fff"><strong style="font-family:'Space Grotesk',sans-serif;font-size:17px">21:00 – 22:00</strong><span style="font-size:13px;font-weight:600;color:#C8F169">Bloqué par le stade</span></div>
+      <div style="display:flex;flex-direction:column;gap:2px;min-height:84px;padding:12px 14px;border-radius:12px;border:1.5px dashed #BDB9A9;color:#55604F"><strong style="font-family:'Space Grotesk',sans-serif;font-size:17px">10:00 – 11:00</strong><span style="font-size:13px;font-weight:600">Délai dépassé</span></div>
+      <div style="display:flex;flex-direction:column;gap:2px;min-height:84px;padding:12px 14px;border-radius:12px;border:2.5px solid #0F2A1D;background:#fff"><strong style="font-family:'Space Grotesk',sans-serif;font-size:17px">11:00 – 12:00</strong><span style="font-size:13px;font-weight:600">Votre réservation</span></div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <h2 style="font-size:26px">Liste des écrans côté client</h2>
+    <div style="background:#fff;border:1px solid #D9D5C6;border-radius:16px;padding:8px 16px;overflow-x:auto">
+      <table>
+        <thead><tr><th>Écran</th><th>Contenu principal</th><th>Besoins</th><th>Cas d'utilisation</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Connexion et inscription</strong></td><td>Deux onglets, validation des champs, e-mail déjà utilisé refusé (T-01)</td><td>BF-01, BF-02</td><td>UC2, UC3</td></tr>
+          <tr><td><strong>Accueil</strong></td><td>Présentation du stade, horaires, contacts, terrains avec tarifs, règles d'annulation</td><td>BF-04, BF-05</td><td>UC1</td></tr>
+          <tr><td><strong>Calendrier des disponibilités</strong></td><td>Choix du terrain, de la date (30 jours) et du créneau ; verrou de 10 min au choix</td><td>BF-06, BF-07, BF-08</td><td>UC1, UC4</td></tr>
+          <tr><td><strong>Options et récapitulatif</strong></td><td>Éclairage, vestiaires, arbitre, ballon ; prix total ; compte à rebours</td><td>BF-09, BF-10</td><td>UC4</td></tr>
+          <tr><td><strong>Paiement</strong></td><td>Acompte ou totalité, carte ou espèces, refus simulé qui garde le verrou</td><td>BF-18</td><td>UC5</td></tr>
+          <tr><td><strong>Confirmation</strong></td><td>Code de réservation, QR code en option, reste à payer</td><td>BF-11</td><td>UC4</td></tr>
+          <tr><td><strong>Mes réservations</strong></td><td>Onglets À venir, Passées, Annulées ; bouton Annuler avec le montant remboursable ; fenêtre de confirmation</td><td>BF-12, BF-14 à BF-17</td><td>UC6, UC7</td></tr>
+          <tr><td><strong>Profil</strong></td><td>Informations, mot de passe, notifications</td><td>BF-03, BF-20</td><td>UC3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:#55604F;font-size:14px">Règles de gestion visibles dans l'interface : RG-01 (créneaux complets), RG-03 (30 jours, 2 h), RG-04 à RG-06 (remboursement), RG-07 (verrou de 10 min), RG-09 (tarif jour/soir, semaine/week-end), RG-10 (3 réservations actives).</p>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Espace client – prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F2A1D;--paper:#F4F2EA;--card:#FFFFFF;--line:#D9D5C6;--muted:#55604F;--green:#17794A;--greend:#0F5A36;--lime:#C8F169;--amberbg:#FFF0D0;--amber:#7A4700;--red:#B3261E;--redbg:#FBE9E7}
+*{box-sizing:border-box}
+body{margin:0;background:#F4F2EA;color:#0F2A1D;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45}
+h1,h2,h3,h4{font-family:'Space Grotesk',Inter,sans-serif;margin:0;letter-spacing:-0.01em}
+p{margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+input{font:inherit}
+:focus-visible{outline:3px solid #0F2A1D;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;border:1.5px solid #17794A;background:#17794A;color:#fff;font-weight:600}
+.btn:hover{background:#0F5A36;border-color:#0F5A36}
+.btn.ghost{background:transparent;color:#0F2A1D;border-color:#0F2A1D}
+.btn.ghost:hover{background:#0F2A1D;color:#fff}
+.btn.lime{background:#C8F169;border-color:#C8F169;color:#0F2A1D}
+.btn.lime:hover{background:#D9F98F;border-color:#D9F98F}
+.btn.danger{background:#B3261E;border-color:#B3261E}
+.btn.danger:hover{background:#8C1D17;border-color:#8C1D17}
+.btn.outdanger{background:#fff;color:#B3261E;border-color:#B3261E}
+.btn.outdanger:hover{background:#FBE9E7}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.nav{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:transparent;font-weight:500;color:#D7E4DA}
+.nav:hover{background:rgba(255,255,255,.12)}
+.nav.on{background:#C8F169;color:#0F2A1D;font-weight:600}
+.iconbtn{position:relative;width:44px;height:44px;border-radius:10px;border:0;background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.iconbtn:hover{background:rgba(255,255,255,.12)}
+.badge{position:absolute;top:4px;right:4px;min-width:18px;height:18px;border-radius:9px;background:#C8F169;color:#0F2A1D;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.card{background:#fff;border:1px solid #D9D5C6;border-radius:16px;padding:24px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:600;font-size:14px}
+.input{min-height:46px;border:1.5px solid #9A9C8C;border-radius:10px;padding:0 14px;background:#fff;color:#0F2A1D;width:100%}
+.input:hover{border-color:#0F2A1D}
+.input.bad{border-color:#B3261E}
+.err{color:#B3261E;font-size:13px;font-weight:500}
+.hint{color:#55604F;font-size:13px}
+.tab{min-height:44px;padding:0 18px;border:0;border-bottom:3px solid transparent;background:transparent;font-weight:600;color:#55604F}
+.tab:hover{color:#0F2A1D}
+.tab.on{color:#0F2A1D;border-bottom-color:#17794A}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#E7E4D8;color:#0F2A1D}
+.chip.ok{background:#DDF3E5;color:#0F5A36}
+.chip.warn{background:#FFF0D0;color:#7A4700}
+.chip.no{background:#FBE9E7;color:#8C1D17}
+.chip.past{background:#E7E4D8;color:#3F4A3C}
+.date{flex:0 0 auto;width:62px;min-height:76px;border-radius:12px;border:1.5px solid #D9D5C6;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.date:hover{border-color:#0F2A1D}
+.date .dow{font-size:12px;font-weight:600;color:#55604F;text-transform:uppercase}
+.date .num{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700}
+.date .mon{font-size:12px;color:#55604F}
+.date.on{background:#0F2A1D;border-color:#0F2A1D;color:#fff}
+.date.on .dow,.date.on .mon{color:#C8F169}
+.date.we .dow{color:#0F5A36}
+.terr{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:14px;border-radius:12px;border:1.5px solid #D9D5C6;background:#fff}
+.terr:hover{border-color:#0F2A1D}
+.terr.on{border:2px solid #17794A;background:#EFF8F2}
+.slot{display:flex;flex-direction:column;gap:2px;text-align:left;min-height:84px;padding:12px 14px;border-radius:12px;border:1.5px solid #17794A;background:#fff}
+.slot .t{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.slot .l{font-size:13px;color:#0F5A36;font-weight:600}
+.slot:hover:not(:disabled){background:#EFF8F2}
+.slot.taken{background:repeating-linear-gradient(135deg,#ECE9DD,#ECE9DD 6px,#E0DCCD 6px,#E0DCCD 12px);border-color:#D9D5C6;color:#4A5445;cursor:not-allowed}
+.slot.taken .l{color:#4A5445}
+.slot.blocked{background:#0F2A1D;border-color:#0F2A1D;color:#fff;cursor:not-allowed}
+.slot.blocked .l{color:#C8F169}
+.slot.past{background:transparent;border:1.5px dashed #BDB9A9;color:#55604F;cursor:not-allowed}
+.slot.past .l{color:#55604F}
+.slot.mine{border:2.5px solid #0F2A1D;background:#fff;cursor:default}
+.slot.mine .l{color:#0F2A1D}
+.slot.sel{background:#17794A;border-color:#17794A;color:#fff}
+.slot.sel .l{color:#fff}
+.sw{display:inline-block;width:18px;height:18px;border-radius:5px;border:1.5px solid #17794A;background:#fff;vertical-align:-4px;margin-right:6px}
+.sw.taken{background:repeating-linear-gradient(135deg,#ECE9DD,#ECE9DD 3px,#D5D1C2 3px,#D5D1C2 6px);border-color:#BDB9A9}
+.sw.blocked{background:#0F2A1D;border-color:#0F2A1D}
+.sw.past{border:1.5px dashed #BDB9A9;background:transparent}
+.sw.mine{border:2.5px solid #0F2A1D}
+.sw.sel{background:#17794A}
+.opt{display:flex;gap:14px;align-items:center;padding:16px;border:1.5px solid #D9D5C6;border-radius:12px;background:#fff;cursor:pointer;min-height:68px}
+.opt:hover{border-color:#0F2A1D}
+.opt.on{border:2px solid #17794A;background:#EFF8F2}
+.opt input{width:22px;height:22px;accent-color:#17794A;flex:0 0 auto}
+.step{display:flex;align-items:center;gap:10px;color:#55604F;font-weight:600}
+.step .n{width:30px;height:30px;border-radius:50%;border:2px solid #9A9C8C;display:flex;align-items:center;justify-content:center;font-size:14px;background:#fff}
+.step.cur{color:#0F2A1D}
+.step.cur .n{background:#0F2A1D;border-color:#0F2A1D;color:#fff}
+.step.done{color:#0F5A36}
+.step.done .n{background:#17794A;border-color:#17794A;color:#fff}
+.mono{font-family:'Space Grotesk',ui-monospace,monospace;letter-spacing:.08em}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0F2A1D;color:#fff;padding:14px 22px;border-radius:12px;font-weight:500;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw}
+.backdrop{position:fixed;inset:0;background:rgba(15,42,29,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal{background:#fff;border-radius:18px;max-width:560px;width:100%;padding:28px;max-height:90vh;overflow:auto}
+.rrow{display:grid;grid-template-columns:1.2fr 0.6fr 1fr;gap:8px;padding:10px 12px;border-radius:8px;font-size:14px}
+.rrow.on{background:#DDF3E5;font-weight:600;outline:2px solid #17794A}
+.bar{height:6px;border-radius:3px;background:rgba(15,42,29,.15);overflow:hidden}
+.bar i{display:block;height:100%;background:#17794A}
+.bar.low i{background:#B3261E}
+@media (max-width:760px){.two{grid-template-columns:1fr!important}}
+</style>
+</helmet>
+
+<div style="min-height:100%;display:flex;flex-direction:column;background:#F4F2EA">
+
+  <!-- ============ EN-TÊTE ============ -->
+  <header style="background:#0F2A1D;color:#fff">
+    <div style="max-width:1160px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px">
+      <button class="nav" onClick="{{ goHome }}" style="display:flex;align-items:center;gap:10px;padding:0 6px;color:#fff" aria-label="Stade Privé – accueil">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#C8F169"/><rect x="7" y="9" width="20" height="16" rx="1.5" fill="none" stroke="#0F2A1D" stroke-width="2"/><line x1="17" y1="9" x2="17" y2="25" stroke="#0F2A1D" stroke-width="2"/><circle cx="17" cy="17" r="3.2" fill="none" stroke="#0F2A1D" stroke-width="2"/></svg>
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.01em">Stade Privé</span>
+      </button>
+      <nav aria-label="Navigation principale" style="display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto">
+        <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="3">
+          <button class="{{ n.cls }}" onClick="{{ n.go }}">{{ n.label }}</button>
+        </sc-for>
+      </nav>
+      <div style="display:flex;align-items:center;gap:8px">
+        <sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ true }}">
+          <button class="iconbtn" onClick="{{ goNotifs }}" aria-label="{{ bellLabel }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ true }}"><span class="badge">{{ unreadCount }}</span></sc-if>
+          </button>
+          <button class="nav" onClick="{{ goProfile }}" style="display:flex;align-items:center;gap:10px;padding:0 8px">
+            <span style="width:34px;height:34px;border-radius:50%;background:#C8F169;color:#0F2A1D;font-weight:700;display:flex;align-items:center;justify-content:center">{{ initials }}</span>
+            <span>{{ userName }}</span>
+          </button>
+          <button class="nav" onClick="{{ logout }}">Déconnexion</button>
+        </sc-if>
+        <sc-if value="{{ visitor }}" hint-placeholder-val="{{ false }}">
+          <button class="nav" onClick="{{ goLogin }}">Se connecter</button>
+          <button class="btn lime" onClick="{{ goSignup }}">Créer un compte</button>
+        </sc-if>
+      </div>
+    </div>
+  </header>
+
+  <main style="flex:1 1 auto;width:100%;max-width:1160px;margin:0 auto;padding:32px 24px 56px">
+
+    <!-- ============ PARCOURS (stepper) ============ -->
+    <sc-if value="{{ showStepper }}" hint-placeholder-val="{{ false }}">
+      <ol aria-label="Étapes de la réservation" style="list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:12px 36px">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+          <li class="{{ st.cls }}" aria-current="{{ st.current }}"><span class="n">{{ st.n }}</span><span>{{ st.label }}</span></li>
+        </sc-for>
+      </ol>
+    </sc-if>
+
+    <!-- ============ CONNEXION / INSCRIPTION ============ -->
+    <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+      <div class="two" style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-radius:20px;overflow:hidden;border:1px solid #D9D5C6;background:#fff">
+        <div style="background:#0F2A1D;color:#fff;padding:44px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:32px">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <h1 style="font-size:36px;line-height:1.1">Réservez le stade<br>en quatre étapes.</h1>
+            <p style="color:#CFE0D4;max-width:340px">Choisissez un terrain, un créneau, payez : votre code de réservation arrive aussitôt. Plus de téléphone, plus de cahier.</p>
+          </div>
+          <svg viewBox="0 0 320 190" role="img" aria-label="Schéma d'un terrain de football" style="width:100%;max-width:340px">
+            <rect x="2" y="2" width="316" height="186" rx="10" fill="#17794A"/>
+            <g fill="none" stroke="#fff" stroke-width="2" opacity=".9"><rect x="16" y="16" width="288" height="158"/><line x1="160" y1="16" x2="160" y2="174"/><circle cx="160" cy="95" r="26"/><rect x="16" y="55" width="46" height="80"/><rect x="258" y="55" width="46" height="80"/></g>
+          </svg>
+        </div>
+        <div style="padding:36px 40px;display:flex;flex-direction:column;gap:20px">
+          <sc-if value="{{ hasLoginNote }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#FFF0D0;color:#7A4700;border-radius:10px;padding:12px 16px;font-weight:500">{{ loginNote }}</div>
+          </sc-if>
+          <div role="tablist" style="display:flex;gap:4px;border-bottom:1.5px solid #D9D5C6">
+            <button class="{{ tabLoginCls }}" role="tab" aria-selected="{{ tabLoginSel }}" onClick="{{ setTabLogin }}">Connexion</button>
+            <button class="{{ tabSignupCls }}" role="tab" aria-selected="{{ tabSignupSel }}" onClick="{{ setTabSignup }}">Créer un compte</button>
+          </div>
+
+          <sc-if value="{{ authIsLogin }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div class="field"><label for="l-email">Adresse e-mail</label><input id="l-email" class="input" type="email" autocomplete="email" value="{{ lEmail }}" onChange="{{ onLEmail }}"></div>
+              <div class="field"><label for="l-pwd">Mot de passe</label><input id="l-pwd" class="input" type="password" autocomplete="current-password" value="{{ lPwd }}" onChange="{{ onLPwd }}"></div>
+              <sc-if value="{{ hasLError }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{ lError }}</p></sc-if>
+              <button class="btn" onClick="{{ doLogin }}" style="width:100%">Se connecter</button>
+              <p class="hint">Compte de démonstration : client@demo.tn, avec n'importe quel mot de passe.</p>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ authIsSignup }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:14px">
+                <sc-for list="{{ signupFields }}" as="f" hint-placeholder-count="6">
+                  <div class="field">
+                    <label for="{{ f.id }}">{{ f.label }}</label>
+                    <input id="{{ f.id }}" class="{{ f.cls }}" type="{{ f.type }}" placeholder="{{ f.ph }}" value="{{ f.value }}" onChange="{{ f.onChange }}">
+                    <sc-if value="{{ f.hasError }}" hint-placeholder-val="{{ false }}"><span class="err" role="alert">{{ f.error }}</span></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+              <button class="btn" onClick="{{ doSignup }}" style="width:100%">Créer mon compte</button>
+              <p class="hint">Le mot de passe doit contenir au moins 8 caractères.</p>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ ACCUEIL ============ -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:48px">
+        <section style="background:#0F2A1D;color:#fff;border-radius:22px;padding:52px 48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
+          <div style="display:flex;flex-direction:column;gap:18px;flex:1 1 380px;max-width:560px">
+            <span style="color:#C8F169;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase">Location de terrains</span>
+            <h1 style="font-size:50px;line-height:1.05">Votre match, réservé en quelques clics.</h1>
+            <p style="color:#CFE0D4;font-size:17px">Consultez les disponibilités en temps réel, choisissez vos options et recevez votre code de réservation. Un créneau n'est jamais attribué deux fois.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
+              <button class="btn lime" onClick="{{ goCalendar }}">Réserver un créneau</button>
+              <a href="#terrains" class="btn ghost" style="color:#fff;border-color:#fff;text-decoration:none">Voir les terrains</a>
+            </div>
+          </div>
+          <svg viewBox="0 0 320 190" role="img" aria-label="Schéma d'un terrain de football" style="flex:0 1 360px;width:100%;max-width:360px">
+            <rect x="2" y="2" width="316" height="186" rx="12" fill="#17794A"/>
+            <g fill="none" stroke="#fff" stroke-width="2" opacity=".9"><rect x="16" y="16" width="288" height="158"/><line x1="160" y1="16" x2="160" y2="174"/><circle cx="160" cy="95" r="26"/><rect x="16" y="55" width="46" height="80"/><rect x="258" y="55" width="46" height="80"/></g>
+          </svg>
+        </section>
+
+        <section aria-label="Informations pratiques" style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:16px" class="two">
+          <div class="card" style="padding:20px"><p class="hint">Horaires</p><p style="font-weight:600;font-size:17px">10:00 – 23:00, 7 j / 7</p></div>
+          <div class="card" style="padding:20px"><p class="hint">Durée d'un créneau</p><p style="font-weight:600;font-size:17px">60 minutes</p></div>
+          <div class="card" style="padding:20px"><p class="hint">Adresse</p><p style="font-weight:600;font-size:17px">[Adresse du stade]</p></div>
+          <div class="card" style="padding:20px"><p class="hint">Téléphone</p><p style="font-weight:600;font-size:17px">[Numéro du stade]</p></div>
+        </section>
+
+        <section id="terrains" style="display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px">
+            <h2 style="font-size:30px">Nos terrains</h2>
+            <p class="hint">Tarifs indicatifs, à valider avec le propriétaire. Le prix varie selon le jour et l'heure.</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:20px" class="two">
+            <sc-for list="{{ terrainCards }}" as="t" hint-placeholder-count="3">
+              <article class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
+                <svg viewBox="0 0 320 150" role="img" aria-label="Illustration du terrain (photo à venir)" style="width:100%;display:block;background:#17794A">
+                  <g fill="none" stroke="#fff" stroke-width="2" opacity=".85"><rect x="14" y="12" width="292" height="126"/><line x1="160" y1="12" x2="160" y2="138"/><circle cx="160" cy="75" r="22"/><rect x="14" y="42" width="40" height="66"/><rect x="266" y="42" width="40" height="66"/></g>
+                </svg>
+                <div style="padding:22px;display:flex;flex-direction:column;gap:12px;flex:1">
+                  <div><h3 style="font-size:20px">{{ t.nom }}</h3><p class="hint">{{ t.desc }}</p></div>
+                  <p><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px">{{ t.from }}</span> <span class="hint">à partir de, par créneau</span></p>
+                  <dl style="margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px">
+                    <dt class="hint">Semaine · jour / soir</dt><dd style="margin:0;font-weight:600">{{ t.sem }}</dd>
+                    <dt class="hint">Week-end · jour / soir</dt><dd style="margin:0;font-weight:600">{{ t.we }}</dd>
+                  </dl>
+                  <button class="btn" onClick="{{ t.reserve }}" style="margin-top:auto">Réserver ce terrain</button>
+                </div>
+              </article>
+            </sc-for>
+          </div>
+        </section>
+
+        <section style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px" class="two">
+          <div class="card" style="display:flex;flex-direction:column;gap:16px">
+            <h2 style="font-size:24px">Comment ça marche</h2>
+            <ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px">
+              <li><strong>Terrain, date et créneau.</strong> Le créneau choisi est verrouillé pour vous pendant 10 minutes.</li>
+              <li><strong>Options et récapitulatif.</strong> Éclairage, vestiaires, arbitre, ballon, avec le prix total.</li>
+              <li><strong>Paiement.</strong> Acompte ou totalité.</li>
+              <li><strong>Confirmation.</strong> Un code de réservation unique, à présenter à l'accueil.</li>
+            </ol>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:16px">
+            <h2 style="font-size:24px">Annulation et remboursement</h2>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div class="rrow"><span>Plus de 24 h avant</span><strong>100 %</strong><span class="hint">remboursé</span></div>
+              <div class="rrow"><span>Entre 24 h et 6 h</span><strong>50 %</strong><span class="hint">remboursé</span></div>
+              <div class="rrow"><span>Moins de 6 h</span><strong>0 %</strong><span class="hint">aucun remboursement</span></div>
+            </div>
+            <p class="hint">Si le stade annule (maintenance, météo), vous êtes remboursé à 100 % et prévenu.</p>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+    <!-- ============ CALENDRIER ============ -->
+    <sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <h1 style="font-size:34px">Choisissez votre créneau</h1>
+          <p class="hint">Réservation possible jusqu'à 30 jours à l'avance, et au plus tard 2 h avant le début du créneau.</p>
+        </div>
+
+        <sc-if value="{{ limitReached }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="background:#FBE9E7;color:#8C1D17;border-radius:12px;padding:14px 18px;font-weight:500">Vous avez atteint la limite de 3 réservations actives. Annulez-en une dans « Mes réservations » pour en réserver une nouvelle.</div>
+        </sc-if>
+        <sc-if value="{{ visitor }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#FFF0D0;color:#7A4700;border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+            <span style="font-weight:500">Vous pouvez consulter les disponibilités. Connectez-vous pour réserver.</span>
+            <button class="btn ghost" onClick="{{ goLogin }}" style="min-height:40px">Se connecter</button>
+          </div>
+        </sc-if>
+
+        <div class="two" style="display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start">
+          <div style="display:flex;flex-direction:column;gap:10px" role="group" aria-label="Terrain">
+            <h2 style="font-size:18px">Terrain</h2>
+            <sc-for list="{{ terrainPicker }}" as="t" hint-placeholder-count="3">
+              <button class="{{ t.cls }}" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17794A" stroke-width="2" aria-hidden="true" style="flex:0 0 auto;margin-top:2px"><rect x="2" y="5" width="20" height="14" rx="1.5"/><line x1="12" y1="5" x2="12" y2="19"/><circle cx="12" cy="12" r="2.6"/></svg>
+                <span style="display:flex;flex-direction:column;gap:2px"><strong>{{ t.nom }}</strong><span class="hint">{{ t.desc }}</span><span style="font-size:14px;font-weight:600">{{ t.price }}</span></span>
+              </button>
+            </sc-for>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <h2 style="font-size:18px">Date : <span style="font-weight:500">{{ dateLong }}</span></h2>
+              <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:8px" role="group" aria-label="Date">
+                <sc-for list="{{ dateChips }}" as="d" hint-placeholder-count="10">
+                  <button class="{{ d.cls }}" onClick="{{ d.pick }}" aria-pressed="{{ d.pressed }}" aria-label="{{ d.aria }}">
+                    <span class="dow">{{ d.dow }}</span><span class="num">{{ d.num }}</span><span class="mon">{{ d.mon }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px" aria-label="Légende">
+              <span><i class="sw"></i>Libre</span>
+              <span><i class="sw sel"></i>Votre sélection</span>
+              <span><i class="sw taken"></i>Complet</span>
+              <span><i class="sw blocked"></i>Bloqué par le stade</span>
+              <span><i class="sw past"></i>Délai dépassé</span>
+              <span><i class="sw mine"></i>Votre réservation</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(170px, 1fr));gap:12px">
+              <sc-for list="{{ slotList }}" as="s" hint-placeholder-count="12">
+                <button class="{{ s.cls }}" disabled="{{ s.disabled }}" onClick="{{ s.pick }}" aria-pressed="{{ s.pressed }}">
+                  <span class="t">{{ s.time }}</span>
+                  <span class="l">{{ s.label }}</span>
+                </button>
+              </sc-for>
+            </div>
+
+            <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+              <div style="position:sticky;bottom:16px;background:#0F2A1D;color:#fff;border-radius:16px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;box-shadow:0 12px 32px rgba(15,42,29,.3)">
+                <div style="display:flex;flex-direction:column;gap:2px">
+                  <strong style="font-size:17px">{{ selSummary }}</strong>
+                  <span style="color:#CFE0D4;font-size:14px">{{ selPrice }}</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+                  <span class="chip warn" role="timer" aria-label="Temps de verrouillage restant">Verrouillé pour vous · {{ lockLabel }}</span>
+                  <button class="btn ghost" onClick="{{ releaseSel }}" style="color:#fff;border-color:#fff">Libérer</button>
+                  <button class="btn lime" onClick="{{ goOptions }}">Continuer</button>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ OPTIONS + PAIEMENT ============ -->
+    <sc-if value="{{ isTunnel }}" hint-placeholder-val="{{ false }}">
+      <div class="two" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+
+          <sc-if value="{{ isOptions }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <h1 style="font-size:34px">Options</h1>
+              <p class="hint">Ajoutez des suppléments à votre réservation. Ils sont facultatifs.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <sc-for list="{{ optionList }}" as="o" hint-placeholder-count="4">
+                <label class="{{ o.cls }}">
+                  <input type="checkbox" checked="{{ o.checked }}" onChange="{{ o.toggle }}">
+                  <span style="display:flex;flex-direction:column;flex:1"><strong>{{ o.label }}</strong><span class="hint">{{ o.desc }}</span></span>
+                  <strong>{{ o.price }}</strong>
+                </label>
+              </sc-for>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between">
+              <button class="btn ghost" onClick="{{ backToCalendar }}">Modifier le créneau</button>
+              <button class="btn" onClick="{{ goPayment }}">Continuer vers le paiement</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isPayment }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <h1 style="font-size:34px">Paiement</h1>
+              <p class="hint">Paiement simulé : aucune donnée bancaire n'est transmise ni enregistrée.</p>
+            </div>
+
+            <sc-if value="{{ payError }}" hint-placeholder-val="{{ false }}">
+              <div role="alert" style="background:#FBE9E7;color:#8C1D17;border-radius:12px;padding:14px 18px;font-weight:500">Paiement refusé. Votre créneau reste verrouillé jusqu'à la fin du compte à rebours : vous pouvez réessayer.</div>
+            </sc-if>
+
+            <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
+              <legend style="font-weight:600;margin-bottom:10px;padding:0">Montant à régler maintenant</legend>
+              <sc-for list="{{ amountChoices }}" as="a" hint-placeholder-count="2">
+                <label class="{{ a.cls }}">
+                  <input type="radio" name="montant" checked="{{ a.checked }}" onChange="{{ a.pick }}">
+                  <span style="display:flex;flex-direction:column;flex:1"><strong>{{ a.label }}</strong><span class="hint">{{ a.desc }}</span></span>
+                  <strong>{{ a.price }}</strong>
+                </label>
+              </sc-for>
+            </fieldset>
+
+            <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px">
+              <legend style="font-weight:600;margin-bottom:10px;padding:0">Mode de paiement</legend>
+              <sc-for list="{{ modeChoices }}" as="m" hint-placeholder-count="2">
+                <label class="{{ m.cls }}">
+                  <input type="radio" name="mode" checked="{{ m.checked }}" onChange="{{ m.pick }}">
+                  <span style="display:flex;flex-direction:column;flex:1"><strong>{{ m.label }}</strong><span class="hint">{{ m.desc }}</span></span>
+                </label>
+              </sc-for>
+            </fieldset>
+
+            <sc-if value="{{ payIsCard }}" hint-placeholder-val="{{ true }}">
+              <div class="card" style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:14px">
+                <div class="field" style="grid-column:1 / -1"><label for="c-num">Numéro de carte</label><input id="c-num" class="input" inputmode="numeric" placeholder="0000 0000 0000 0000"></div>
+                <div class="field" style="grid-column:1 / -1"><label for="c-name">Nom sur la carte</label><input id="c-name" class="input" autocomplete="cc-name"></div>
+                <div class="field"><label for="c-exp">Expiration</label><input id="c-exp" class="input" placeholder="MM/AA"></div>
+                <div class="field"><label for="c-cvc">Code CVC</label><input id="c-cvc" class="input" inputmode="numeric" placeholder="123"></div>
+              </div>
+            </sc-if>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
+              <button class="btn ghost" onClick="{{ backToOptions }}">Retour aux options</button>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+                <button class="btn outdanger" onClick="{{ simRefuse }}" style="min-height:44px">Simuler un refus</button>
+                <button class="btn" onClick="{{ doPay }}">{{ payLabel }}</button>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <aside class="card" aria-label="Récapitulatif" style="display:flex;flex-direction:column;gap:16px;position:sticky;top:16px">
+          <h2 style="font-size:20px">Récapitulatif</h2>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <strong style="font-size:17px">{{ rc.terrain }}</strong>
+            <span>{{ rc.date }}</span>
+            <span>{{ rc.time }}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #D9D5C6;padding-top:14px">
+            <div style="display:flex;justify-content:space-between;gap:12px"><span>Tarif {{ rc.tariffName }}</span><strong>{{ rc.base }}</strong></div>
+            <sc-for list="{{ rc.opts }}" as="o" hint-placeholder-count="0">
+              <div style="display:flex;justify-content:space-between;gap:12px"><span>{{ o.label }}</span><strong>{{ o.price }}</strong></div>
+            </sc-for>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid #0F2A1D;padding-top:14px">
+            <span style="font-weight:600">Total</span>
+            <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px">{{ rc.total }}</span>
+          </div>
+          <div style="background:#FFF0D0;color:#7A4700;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px" role="timer" aria-label="Temps de verrouillage restant">
+            <div style="display:flex;justify-content:space-between;gap:8px;font-weight:600"><span>Créneau verrouillé pour vous</span><span class="mono">{{ lockLabel }}</span></div>
+            <div class="{{ lockBarCls }}"><i style="width:{{ lockPct }}%"></i></div>
+            <span style="font-size:13px">Passé ce délai, le créneau est remis à disposition.</span>
+          </div>
+        </aside>
+      </div>
+    </sc-if>
+
+    <!-- ============ CONFIRMATION ============ -->
+    <sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+          <span style="width:64px;height:64px;border-radius:50%;background:#17794A;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h1 style="font-size:36px">Réservation confirmée</h1>
+          <p class="hint">Un message de confirmation a été ajouté à vos notifications.</p>
+        </div>
+        <div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center" >
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div><p class="hint">Code de réservation</p><p class="mono" style="font-size:38px;font-weight:700;line-height:1.1">{{ cf.code }}</p></div>
+            <div style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:18px">{{ cf.terrain }}</strong><span>{{ cf.date }} · {{ cf.time }}</span><span class="hint">{{ cf.opts }}</span></div>
+            <div style="display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 24px">
+              <span class="hint">Total</span><strong>{{ cf.total }}</strong>
+              <span class="hint">Payé</span><strong>{{ cf.paid }}</strong>
+              <span class="hint">Reste à régler sur place</span><strong>{{ cf.rest }}</strong>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+            <svg viewBox="0 0 25 25" width="168" height="168" role="img" aria-label="QR code de la réservation (illustration)" style="background:#fff;border:1px solid #D9D5C6;border-radius:10px;padding:8px;shape-rendering:crispEdges">
+              <sc-for list="{{ qr }}" as="c" hint-placeholder-count="0"><rect x="{{ c.x }}" y="{{ c.y }}" width="1" height="1" fill="#0F2A1D"/></sc-for>
+              <g fill="#0F2A1D"><rect x="0" y="0" width="7" height="7"/><rect x="18" y="0" width="7" height="7"/><rect x="0" y="18" width="7" height="7"/></g>
+              <g fill="#fff"><rect x="1" y="1" width="5" height="5"/><rect x="19" y="1" width="5" height="5"/><rect x="1" y="19" width="5" height="5"/></g>
+              <g fill="#0F2A1D"><rect x="2" y="2" width="3" height="3"/><rect x="20" y="2" width="3" height="3"/><rect x="2" y="20" width="3" height="3"/></g>
+            </svg>
+            <span class="hint">QR code (en option)</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+          <button class="btn" onClick="{{ goMine }}">Voir mes réservations</button>
+          <button class="btn ghost" onClick="{{ goHome }}">Retour à l'accueil</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ MES RÉSERVATIONS ============ -->
+    <sc-if value="{{ isMine }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <h1 style="font-size:34px">Mes réservations</h1>
+            <p class="hint">Annulation gratuite jusqu'à 24 h avant le créneau, puis remboursement partiel ou nul.</p>
+          </div>
+          <span class="{{ activeChipCls }}">{{ activeCount }} sur 3 réservations actives</span>
+        </div>
+        <div role="tablist" style="display:flex;gap:4px;border-bottom:1.5px solid #D9D5C6">
+          <sc-for list="{{ mineTabs }}" as="t" hint-placeholder-count="3">
+            <button class="{{ t.cls }}" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}">{{ t.label }} ({{ t.count }})</button>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ mineEmpty }}" hint-placeholder-val="{{ false }}">
+          <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;padding:48px">
+            <p style="font-size:17px;font-weight:600">{{ mineEmptyText }}</p>
+            <button class="btn" onClick="{{ goCalendar }}">Réserver un créneau</button>
+          </div>
+        </sc-if>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <sc-for list="{{ mineList }}" as="r" hint-placeholder-count="2">
+            <article class="card" style="padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center">
+              <div style="width:72px;text-align:center;background:#F4F2EA;border-radius:12px;padding:10px 0">
+                <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;line-height:1">{{ r.dayNum }}</div>
+                <div class="hint" style="text-transform:uppercase;font-weight:600">{{ r.mon }}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><strong style="font-size:18px">{{ r.terrain }}</strong><span class="{{ r.chipCls }}">{{ r.statut }}</span></div>
+                <span>{{ r.dateLong }} · {{ r.time }}</span>
+                <span class="hint">Code <span class="mono" style="font-weight:600;color:#0F2A1D">{{ r.code }}</span> · {{ r.opts }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right">
+                <strong style="font-size:18px">{{ r.total }}</strong>
+                <sc-if value="{{ r.canCancel }}" hint-placeholder-val="{{ false }}">
+                  <button class="btn outdanger" onClick="{{ r.openCancel }}" style="min-height:44px">Annuler</button>
+                  <span class="hint" style="max-width:220px">{{ r.refundHint }}</span>
+                </sc-if>
+                <sc-if value="{{ r.isCancelled }}" hint-placeholder-val="{{ false }}"><span class="hint">{{ r.refundedText }}</span></sc-if>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ PROFIL ============ -->
+    <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <h1 style="font-size:34px">Mon profil</h1>
+        <div class="two" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start">
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <section class="card" style="display:flex;flex-direction:column;gap:16px">
+              <h2 style="font-size:20px">Informations personnelles</h2>
+              <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:14px">
+                <div class="field"><label for="p-prenom">Prénom</label><input id="p-prenom" class="input" value="Sami"></div>
+                <div class="field"><label for="p-nom">Nom</label><input id="p-nom" class="input" value="Gharbi"></div>
+                <div class="field" style="grid-column:1 / -1"><label for="p-mail">Adresse e-mail</label><input id="p-mail" class="input" value="{{ userEmail }}"></div>
+                <div class="field" style="grid-column:1 / -1"><label for="p-tel">Téléphone</label><input id="p-tel" class="input" value="[Téléphone]"></div>
+              </div>
+              <button class="btn" onClick="{{ saveProfile }}" style="align-self:flex-start">Enregistrer</button>
+            </section>
+            <section class="card" style="display:flex;flex-direction:column;gap:16px">
+              <h2 style="font-size:20px">Mot de passe</h2>
+              <div class="field"><label for="m-old">Mot de passe actuel</label><input id="m-old" class="input" type="password"></div>
+              <div class="field"><label for="m-new">Nouveau mot de passe</label><input id="m-new" class="input" type="password"><span class="hint">8 caractères minimum.</span></div>
+              <button class="btn ghost" onClick="{{ savePwd }}" style="align-self:flex-start">Changer le mot de passe</button>
+            </section>
+          </div>
+          <section class="card" style="display:flex;flex-direction:column;gap:16px" id="notifs">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+              <h2 style="font-size:20px">Notifications</h2>
+              <button class="btn ghost" onClick="{{ readAll }}" style="min-height:40px">Tout marquer comme lu</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ notifList }}" as="n" hint-placeholder-count="3">
+                <div style="display:flex;gap:12px;padding:14px;border-radius:12px;border:1px solid #D9D5C6;background:{{ n.bg }}">
+                  <span style="width:10px;height:10px;border-radius:50%;background:{{ n.dot }};margin-top:6px;flex:0 0 auto"></span>
+                  <div style="display:flex;flex-direction:column;gap:2px"><span>{{ n.msg }}</span><span class="hint">{{ n.when }}{{ n.state }}</span></div>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+
+  <footer style="border-top:1px solid #D9D5C6;padding:18px 24px;text-align:center" class="hint">Prototype · date simulée : samedi 28 novembre 2026, 08:30 · tarifs et options indicatifs, à valider avec le propriétaire du stade</footer>
+
+  <!-- ============ ANNULATION (modale) ============ -->
+  <sc-if value="{{ hasCancel }}" hint-placeholder-val="{{ false }}">
+    <div class="backdrop">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cancel-title" style="display:flex;flex-direction:column;gap:18px">
+        <h2 id="cancel-title" style="font-size:26px">Annuler cette réservation ?</h2>
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <strong>{{ cm.terrain }}</strong>
+          <span>{{ cm.date }} · {{ cm.time }}</span>
+          <span class="hint">Code {{ cm.code }} · payé : {{ cm.paid }}</span>
+        </div>
+        <div>
+          <p class="hint" style="margin-bottom:8px">Il reste {{ cm.delay }} avant le créneau.</p>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <sc-for list="{{ cm.rules }}" as="u" hint-placeholder-count="3">
+              <div class="{{ u.cls }}"><span>{{ u.label }}</span><strong>{{ u.rate }}</strong><span class="hint">{{ u.code }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background:#F4F2EA;border-radius:12px;padding:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+          <span style="font-weight:600">Montant remboursé</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px">{{ cm.refund }}</span>
+        </div>
+        <p class="hint">Le créneau sera aussitôt remis à disposition des autres clients.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end">
+          <button class="btn ghost" onClick="{{ closeCancel }}">Garder ma réservation</button>
+          <button class="btn danger" onClick="{{ confirmCancel }}">Confirmer l'annulation</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ VERROU EXPIRÉ (modale) ============ -->
+  <sc-if value="{{ expired }}" hint-placeholder-val="{{ false }}">
+    <div class="backdrop">
+      <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="exp-title" style="display:flex;flex-direction:column;gap:16px">
+        <h2 id="exp-title" style="font-size:26px">Réservation expirée</h2>
+        <p>Le délai de 10 minutes est dépassé. Le créneau a été remis à disposition. Vous pouvez en choisir un autre ou reprendre le même s'il est encore libre.</p>
+        <div style="display:flex;justify-content:flex-end"><button class="btn" onClick="{{ closeExpired }}">Retour au calendrier</button></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{ toast }}</div></sc-if>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(...a) {
+    super(...a);
+    this.state = {
+      screen: 'home', user: null, authTab: 'login', afterLogin: null, loginNote: null,
+      lEmail: 'client@demo.tn', lPwd: '', lError: null,
+      sf: { nom: '', prenom: '', email: '', tel: '', pwd: '', pwd2: '' }, sTried: false,
+      terrainId: 1, dateOff: 1, selSlot: null, lockLeft: null,
+      opts: {}, payMode: 'CARTE', payAmt: 'TOTAL', payError: false, forceRefuse: false,
+      mineTab: 'avenir', cancelId: null, expired: false, toast: null, lastId: null,
+      reservations: [
+        { id: 1, code: 'R7K2M9QX', terrainId: 1, off: 1, hour: 19, total: 90, paid: 90, statut: 'CONFIRMEE', opts: ['Éclairage'] },
+        { id: 2, code: 'R4TP8WNA', terrainId: 2, off: 0, hour: 11, total: 45, paid: 45, statut: 'CONFIRMEE', opts: [] },
+        { id: 3, code: 'R9XB3QDE', terrainId: 1, off: -14, hour: 20, total: 80, paid: 80, statut: 'TERMINEE', opts: [] },
+        { id: 4, code: 'R3LM6ZWT', terrainId: 3, off: -20, hour: 16, total: 30, paid: 30, statut: 'TERMINEE', opts: ['Ballon'] },
+        { id: 5, code: 'R8CV2JHK', terrainId: 2, off: -6, hour: 18, total: 60, paid: 60, statut: 'ANNULEE', opts: [], refunded: 60 }
+      ],
+      notifs: [
+        { id: 1, msg: 'Rappel : votre match de 11:00 au Terrain 7 contre 7 a lieu aujourd’hui.', when: 'Aujourd’hui, 08:00', lue: false },
+        { id: 2, msg: 'Votre réservation R7K2M9QX est confirmée.', when: 'Hier, 21:14', lue: true }
+      ]
+    };
+  }
+  componentDidMount() { this._t = setInterval(() => this.tick(), 1000); }
+  componentWillUnmount() { clearInterval(this._t); clearTimeout(this._tt); }
+
+  /* ---------- données ---------- */
+  K() {
+    return {
+      MONTHS: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+      DAYS: ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'],
+      LONGD: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
+      LONGM: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+      TERRAINS: [
+        { id: 1, nom: 'Terrain principal', desc: 'Football à 11 · 22 joueurs' },
+        { id: 2, nom: 'Terrain 7 contre 7', desc: 'Football à 7 · 14 joueurs' },
+        { id: 3, nom: 'Terrain mini-foot', desc: 'Football à 5 · 10 joueurs' }
+      ],
+      TARIFS: { 1: [50, 70, 60, 80], 2: [35, 50, 45, 60], 3: [25, 35, 30, 40] },
+      OPTIONS: [
+        { id: 'eclairage', label: 'Éclairage', desc: 'Projecteurs allumés pendant tout le créneau', prix: 10 },
+        { id: 'vestiaires', label: 'Vestiaires', desc: 'Accès aux vestiaires et aux douches', prix: 8 },
+        { id: 'arbitre', label: 'Arbitre', desc: 'Un arbitre du stade pour votre match', prix: 25 },
+        { id: 'ballon', label: 'Ballon', desc: 'Ballon de match prêté', prix: 5 }
+      ],
+      HOURS: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+    };
+  }
+  dateOf(off) { return new Date(2026, 10, 28 + off); }
+  dayShort(off) { const d = this.dateOf(off), K = this.K(); return K.DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + K.MONTHS[d.getMonth()]; }
+  dayLong(off) { const d = this.dateOf(off), K = this.K(); return K.LONGD[d.getDay()] + ' ' + d.getDate() + ' ' + K.LONGM[d.getMonth()] + ' ' + d.getFullYear(); }
+  pad(n) { return (n < 10 ? '0' : '') + n; }
+  hh(h) { return this.pad(h) + ':00'; }
+  range(h) { return this.hh(h) + ' – ' + this.hh(h + 1); }
+  money(n) { return (Math.round(n * 100) / 100).toString().replace('.', ',') + ' DT'; }
+  hoursUntil(off, hour) { return (new Date(2026, 10, 28 + off, hour, 0) - new Date(2026, 10, 28, 8, 30)) / 3600000; }
+  isWeekend(off) { const g = this.dateOf(off).getDay(); return g === 0 || g === 6; }
+  basePrice(tid, off, hour) { const t = this.K().TARIFS[tid]; return t[(this.isWeekend(off) ? 2 : 0) + (hour >= 18 ? 1 : 0)]; }
+  terrain(id) { return this.K().TERRAINS.find((t) => t.id === id); }
+  delayLabel(h) {
+    if (h >= 24) return Math.floor(h / 24) + ' j ' + Math.floor(h % 24) + ' h';
+    return Math.floor(h) + ' h ' + this.pad(Math.round((h % 1) * 60)) + ' min';
+  }
+  refund(r) {
+    const h = this.hoursUntil(r.off, r.hour);
+    let rate = 0, rule = 'RG-06';
+    if (h >= 24) { rate = 1; rule = 'RG-04'; } else if (h >= 6) { rate = 0.5; rule = 'RG-05'; }
+    return { h, rate, rule, amount: Math.round(r.paid * rate * 100) / 100 };
+  }
+  activeCount() { return this.state.reservations.filter((r) => r.statut === 'CONFIRMEE' && this.hoursUntil(r.off, r.hour) > 0).length; }
+  slotStatus(tid, off, hour) {
+    const s = this.state;
+    if (s.selSlot === hour && s.terrainId === tid && s.dateOff === off) return 'SEL';
+    const mine = s.reservations.find((r) => r.terrainId === tid && r.off === off && r.hour === hour && r.statut !== 'EXPIREE');
+    if (mine && mine.statut === 'CONFIRMEE') return 'MIEN';
+    if (this.hoursUntil(off, hour) < 2) return 'PASSE';
+    if (mine && mine.statut === 'ANNULEE') return 'LIBRE';
+    const h = (tid * 31 + off * 17 + hour * 7) % 11;
+    if (h === 0 || h === 3 || h === 9) return 'OCCUPE';
+    if (h === 7) return 'BLOQUE';
+    return 'LIBRE';
+  }
+  showToast(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: null }), 3800);
+  }
+  tick() {
+    const s = this.state;
+    if (s.lockLeft == null) return;
+    if (!['calendar', 'options', 'payment'].includes(s.screen)) {
+      this.setState({ lockLeft: null, selSlot: null, opts: {}, payError: false });
+      return;
+    }
+    if (s.lockLeft <= 1) {
+      this.setState({ lockLeft: null, selSlot: null, expired: true, screen: 'calendar', payError: false });
+    } else {
+      this.setState({ lockLeft: s.lockLeft - 1 });
+    }
+  }
+  genCode() {
+    const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let c = 'R';
+    for (let i = 0; i < 7; i++) c += A[Math.floor(Math.random() * A.length)];
+    return c;
+  }
+  qrCells(code) {
+    let seed = 7;
+    for (let i = 0; i < code.length; i++) seed = (seed * 31 + code.charCodeAt(i)) % 2147483647;
+    const rnd = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
+    const out = [];
+    for (let y = 0; y < 25; y++) {
+      for (let x = 0; x < 25; x++) {
+        const inFinder = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+        if (inFinder) continue;
+        if (rnd() < 0.48) out.push({ x, y });
+      }
+    }
+    return out;
+  }
+
+  /* ---------- rendu ---------- */
+  renderVals() {
+    const s = this.state, K = this.K();
+    const set = (o) => this.setState(o);
+    const loggedIn = !!s.user;
+    const sc = s.screen;
+    const isTunnel = sc === 'options' || sc === 'payment';
+    const inFlow = sc === 'calendar' || isTunnel || sc === 'confirm';
+
+    const go = (screen, extra) => () => set(Object.assign({ screen }, extra || {}));
+    const needLogin = (target, note) => () => {
+      if (!s.user) set({ screen: 'login', authTab: 'login', afterLogin: target, loginNote: note });
+      else set({ screen: target });
+    };
+    const releaseLock = { selSlot: null, lockLeft: null, opts: {}, payError: false };
+
+    /* navigation */
+    const navItems = [
+      { label: 'Accueil', cls: sc === 'home' ? 'nav on' : 'nav', go: go('home') },
+      { label: 'Réserver', cls: inFlow ? 'nav on' : 'nav', go: go('calendar') },
+      { label: 'Mes réservations', cls: sc === 'mine' ? 'nav on' : 'nav', go: needLogin('mine', 'Connectez-vous pour consulter vos réservations.') }
+    ];
+    const unread = s.notifs.filter((n) => !n.lue).length;
+    const initials = s.user ? (s.user.prenom[0] + s.user.nom[0]).toUpperCase() : '';
+
+    /* stepper */
+    const stepIdx = { calendar: 1, options: 2, payment: 3, confirm: 4 }[sc] || 0;
+    const steps = ['Créneau', 'Options', 'Paiement', 'Confirmation'].map((label, i) => {
+      const n = i + 1;
+      const st = stepIdx === n ? 'cur' : (stepIdx > n || stepIdx === 4 ? 'done' : '');
+      return { n: stepIdx > n || (stepIdx === 4 && n < 4) ? '✓' : n, label, cls: 'step ' + st, current: stepIdx === n ? 'step' : 'false' };
+    });
+
+    /* connexion / inscription */
+    const sf = s.sf;
+    const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    const sErr = {
+      nom: !sf.nom.trim() ? 'Le nom est obligatoire.' : '',
+      prenom: !sf.prenom.trim() ? 'Le prénom est obligatoire.' : '',
+      email: !sf.email ? 'L’e-mail est obligatoire.' : !emailOk(sf.email) ? 'Adresse e-mail invalide.' : sf.email.toLowerCase() === 'client@demo.tn' ? 'Cet e-mail est déjà utilisé.' : '',
+      tel: sf.tel && !/^[0-9 +]{8,15}$/.test(sf.tel) ? 'Numéro invalide (8 chiffres minimum).' : '',
+      pwd: sf.pwd.length < 8 ? 'Au moins 8 caractères.' : '',
+      pwd2: sf.pwd2 !== sf.pwd ? 'Les mots de passe ne correspondent pas.' : ''
+    };
+    const fieldDefs = [
+      ['prenom', 'Prénom', 'text', ''], ['nom', 'Nom', 'text', ''], ['email', 'Adresse e-mail', 'email', 'nom@exemple.tn'],
+      ['tel', 'Téléphone', 'tel', '22 123 456'], ['pwd', 'Mot de passe', 'password', ''], ['pwd2', 'Confirmer le mot de passe', 'password', '']
+    ];
+    const signupFields = fieldDefs.map(([k, label, type, ph]) => {
+      const show = (s.sTried || sf[k]) && sErr[k];
+      return {
+        id: 's-' + k, label, type, ph, value: sf[k], hasError: !!show, error: sErr[k],
+        cls: show ? 'input bad' : 'input',
+        onChange: (e) => set({ sf: Object.assign({}, s.sf, { [k]: e.target.value }) })
+      };
+    });
+    const loginDone = (user, toastMsg) => {
+      const target = s.afterLogin || 'home';
+      set({ user, screen: target, afterLogin: null, loginNote: null, lError: null, lPwd: '', sTried: false });
+      this.showToast(toastMsg);
+    };
+
+    /* accueil */
+    const terrainCards = K.TERRAINS.map((t) => {
+      const T = K.TARIFS[t.id];
+      return {
+        nom: t.nom, desc: t.desc, from: T[0] + ' DT',
+        sem: T[0] + ' / ' + T[1] + ' DT', we: T[2] + ' / ' + T[3] + ' DT',
+        reserve: () => set({ screen: 'calendar', terrainId: t.id, selSlot: null, lockLeft: null })
+      };
+    });
+
+    /* calendrier */
+    const terrainPicker = K.TERRAINS.map((t) => {
+      const T = K.TARIFS[t.id];
+      return {
+        nom: t.nom, desc: t.desc, price: T[0] + ' – ' + T[3] + ' DT', pressed: s.terrainId === t.id ? 'true' : 'false',
+        cls: s.terrainId === t.id ? 'terr on' : 'terr',
+        pick: () => set(Object.assign({ terrainId: t.id }, releaseLock))
+      };
+    });
+    const dateChips = [];
+    for (let off = 0; off < 30; off++) {
+      const d = this.dateOf(off), on = s.dateOff === off;
+      dateChips.push({
+        dow: K.DAYS[d.getDay()], num: d.getDate(), mon: K.MONTHS[d.getMonth()],
+        cls: 'date' + (on ? ' on' : '') + (this.isWeekend(off) ? ' we' : ''), pressed: on ? 'true' : 'false',
+        aria: this.dayLong(off),
+        pick: () => set(Object.assign({ dateOff: off }, releaseLock))
+      });
+    }
+    const limitReached = loggedIn && this.activeCount() >= 3;
+    const slotList = K.HOURS.map((h) => {
+      const st = this.slotStatus(s.terrainId, s.dateOff, h);
+      const price = this.money(this.basePrice(s.terrainId, s.dateOff, h));
+      const map = {
+        LIBRE: ['slot', price, false], SEL: ['slot sel', 'Sélectionné · ' + price, false],
+        OCCUPE: ['slot taken', 'Complet', true], BLOQUE: ['slot blocked', 'Bloqué par le stade', true],
+        PASSE: ['slot past', 'Délai dépassé', true], MIEN: ['slot mine', 'Votre réservation', true]
+      }[st];
+      const disabled = map[2] || (limitReached && st === 'LIBRE');
+      return {
+        time: this.range(h), cls: map[0], label: limitReached && st === 'LIBRE' ? 'Limite atteinte' : map[1], disabled,
+        pressed: st === 'SEL' ? 'true' : 'false',
+        pick: () => {
+          if (!s.user) { set({ screen: 'login', authTab: 'login', afterLogin: 'calendar', loginNote: 'Connectez-vous pour réserver ce créneau.' }); return; }
+          set({ selSlot: h, lockLeft: 600, opts: {}, payError: false });
+        }
+      };
+    });
+    const hasSel = s.selSlot !== null;
+    const tarName = (off, hour) => (this.isWeekend(off) ? 'week-end' : 'semaine') + ' · ' + (hour >= 18 ? 'soir' : 'jour');
+    const lockLeft = s.lockLeft == null ? 0 : s.lockLeft;
+    const lockLabel = this.pad(Math.floor(lockLeft / 60)) + ':' + this.pad(lockLeft % 60);
+
+    /* options / récapitulatif */
+    const optionList = K.OPTIONS.map((o) => {
+      const on = !!s.opts[o.id];
+      return {
+        label: o.label, desc: o.desc, price: '+ ' + this.money(o.prix), checked: on, cls: on ? 'opt on' : 'opt',
+        toggle: () => set({ opts: Object.assign({}, s.opts, { [o.id]: !on }) })
+      };
+    });
+    const sel = s.selSlot;
+    const chosen = K.OPTIONS.filter((o) => s.opts[o.id]);
+    const base = sel !== null ? this.basePrice(s.terrainId, s.dateOff, sel) : 0;
+    const total = base + chosen.reduce((a, o) => a + o.prix, 0);
+    const T = this.terrain(s.terrainId);
+    const rc = {
+      terrain: T.nom, date: this.dayLong(s.dateOff), time: sel !== null ? this.range(sel) : '',
+      tariffName: sel !== null ? tarName(s.dateOff, sel) : '', base: this.money(base),
+      opts: chosen.map((o) => ({ label: o.label, price: this.money(o.prix) })), total: this.money(total)
+    };
+    const acompte = Math.round(total * 0.3);
+    const toPay = s.payAmt === 'TOTAL' ? total : acompte;
+    const amountChoices = [
+      { k: 'TOTAL', label: 'Totalité', desc: 'Vous n’avez plus rien à régler sur place.', price: this.money(total) },
+      { k: 'ACOMPTE', label: 'Acompte de 30 %', desc: 'Le reste est à régler à l’accueil du stade.', price: this.money(acompte) }
+    ].map((a) => ({ label: a.label, desc: a.desc, price: a.price, checked: s.payAmt === a.k, cls: s.payAmt === a.k ? 'opt on' : 'opt', pick: () => set({ payAmt: a.k }) }));
+    const modeChoices = [
+      { k: 'CARTE', label: 'Carte bancaire', desc: 'Paiement immédiat (simulé).' },
+      { k: 'ESPECES', label: 'Espèces sur place', desc: 'Réglez à l’accueil, le jour du match.' }
+    ].map((m) => ({ label: m.label, desc: m.desc, checked: s.payMode === m.k, cls: s.payMode === m.k ? 'opt on' : 'opt', pick: () => set({ payMode: m.k }) }));
+
+    /* confirmation */
+    const lr = s.reservations.find((r) => r.id === s.lastId);
+    const cf = lr ? {
+      code: lr.code, terrain: this.terrain(lr.terrainId).nom, date: this.dayLong(lr.off), time: this.range(lr.hour),
+      opts: lr.opts.length ? 'Options : ' + lr.opts.join(', ') : 'Aucune option', total: this.money(lr.total), paid: this.money(lr.paid), rest: this.money(lr.total - lr.paid)
+    } : { code: '', terrain: '', date: '', time: '', opts: '', total: '', paid: '', rest: '' };
+
+    /* mes réservations */
+    const lists = {
+      avenir: s.reservations.filter((r) => r.statut === 'CONFIRMEE' && this.hoursUntil(r.off, r.hour) > 0).sort((a, b) => this.hoursUntil(a.off, a.hour) - this.hoursUntil(b.off, b.hour)),
+      passees: s.reservations.filter((r) => r.statut === 'TERMINEE'),
+      annulees: s.reservations.filter((r) => r.statut === 'ANNULEE')
+    };
+    const mineTabs = [['avenir', 'À venir'], ['passees', 'Passées'], ['annulees', 'Annulées']].map(([k, label]) => ({
+      label, count: lists[k].length, sel: s.mineTab === k ? 'true' : 'false', cls: s.mineTab === k ? 'tab on' : 'tab', pick: () => set({ mineTab: k })
+    }));
+    const mineList = lists[s.mineTab].map((r) => {
+      const d = this.dateOf(r.off), rf = this.refund(r), up = s.mineTab === 'avenir';
+      const chip = { CONFIRMEE: ['chip ok', 'Confirmée'], TERMINEE: ['chip past', 'Terminée'], ANNULEE: ['chip no', 'Annulée'] }[r.statut];
+      return {
+        dayNum: d.getDate(), mon: K.MONTHS[d.getMonth()], terrain: this.terrain(r.terrainId).nom, dateLong: this.dayLong(r.off), time: this.range(r.hour),
+        code: r.code, opts: r.opts.length ? r.opts.join(', ') : 'Sans option', total: this.money(r.total), chipCls: chip[0], statut: chip[1],
+        canCancel: up, isCancelled: r.statut === 'ANNULEE',
+        refundHint: 'Remboursable : ' + this.money(rf.amount) + ' (' + Math.round(rf.rate * 100) + ' %)',
+        refundedText: 'Remboursé : ' + this.money(r.refunded || 0),
+        openCancel: () => set({ cancelId: r.id })
+      };
+    });
+    const emptyTexts = { avenir: 'Aucune réservation à venir.', passees: 'Aucune réservation passée.', annulees: 'Aucune réservation annulée.' };
+
+    /* modale d'annulation */
+    const cr = s.reservations.find((r) => r.id === s.cancelId);
+    let cm = { terrain: '', date: '', time: '', code: '', paid: '', delay: '', refund: '', rules: [] };
+    if (cr) {
+      const rf = this.refund(cr);
+      const rules = [['Plus de 24 h avant', '100 %', 'RG-04', 'RG-04'], ['Entre 24 h et 6 h', '50 %', 'RG-05', 'RG-05'], ['Moins de 6 h', '0 %', 'RG-06', 'RG-06']];
+      cm = {
+        terrain: this.terrain(cr.terrainId).nom, date: this.dayLong(cr.off), time: this.range(cr.hour), code: cr.code, paid: this.money(cr.paid),
+        delay: this.delayLabel(rf.h), refund: this.money(rf.amount),
+        rules: rules.map(([label, rate, code, key]) => ({ label, rate, code, cls: key === rf.rule ? 'rrow on' : 'rrow' }))
+      };
+    }
+
+    /* notifications */
+    const notifList = s.notifs.map((n) => ({
+      msg: n.msg, when: n.when, state: n.lue ? '' : ' · Non lue', bg: n.lue ? '#FFFFFF' : '#EFF8F2', dot: n.lue ? '#BDB9A9' : '#17794A'
+    }));
+
+    return {
+      /* en-tête */
+      navItems, loggedIn, visitor: !loggedIn, initials, userName: s.user ? s.user.prenom : '', userEmail: s.user ? s.user.email : '',
+      hasUnread: unread > 0, unreadCount: unread, bellLabel: unread + ' notification(s) non lue(s)',
+      goHome: go('home'), goCalendar: go('calendar'), goMine: needLogin('mine', 'Connectez-vous pour consulter vos réservations.'),
+      goLogin: () => set({ screen: 'login', authTab: 'login', afterLogin: null, loginNote: null }),
+      goSignup: () => set({ screen: 'login', authTab: 'signup', afterLogin: null, loginNote: null }),
+      goProfile: go('profile'), goNotifs: go('profile'),
+      logout: () => { set(Object.assign({ user: null, screen: 'home' }, releaseLock)); this.showToast('Vous êtes déconnecté.'); },
+
+      /* écrans */
+      isLogin: sc === 'login', isHome: sc === 'home', isCalendar: sc === 'calendar', isTunnel,
+      isOptions: sc === 'options', isPayment: sc === 'payment', isConfirm: sc === 'confirm', isMine: sc === 'mine', isProfile: sc === 'profile',
+      showStepper: inFlow, steps,
+
+      /* auth */
+      hasLoginNote: !!s.loginNote, loginNote: s.loginNote || '',
+      tabLoginCls: s.authTab === 'login' ? 'tab on' : 'tab', tabSignupCls: s.authTab === 'signup' ? 'tab on' : 'tab',
+      tabLoginSel: s.authTab === 'login' ? 'true' : 'false', tabSignupSel: s.authTab === 'signup' ? 'true' : 'false',
+      setTabLogin: () => set({ authTab: 'login' }), setTabSignup: () => set({ authTab: 'signup' }),
+      authIsLogin: s.authTab === 'login', authIsSignup: s.authTab === 'signup',
+      lEmail: s.lEmail, lPwd: s.lPwd, onLEmail: (e) => set({ lEmail: e.target.value }), onLPwd: (e) => set({ lPwd: e.target.value }),
+      hasLError: !!s.lError, lError: s.lError || '',
+      doLogin: () => {
+        if (!emailOk(s.lEmail)) { set({ lError: 'Saisissez une adresse e-mail valide.' }); return; }
+        if (!s.lPwd) { set({ lError: 'Saisissez votre mot de passe.' }); return; }
+        loginDone({ prenom: 'Sami', nom: 'Gharbi', email: s.lEmail }, 'Connexion réussie. Bonjour Sami !');
+      },
+      signupFields,
+      doSignup: () => {
+        if (Object.values(sErr).some((x) => x)) { set({ sTried: true }); return; }
+        loginDone({ prenom: sf.prenom.trim(), nom: sf.nom.trim(), email: sf.email }, 'Compte créé. Bienvenue !');
+      },
+
+      /* accueil */
+      terrainCards,
+
+      /* calendrier */
+      terrainPicker, dateChips, dateLong: this.dayLong(s.dateOff), slotList, limitReached,
+      hasSel, selSummary: hasSel ? T.nom + ' · ' + this.dayShort(s.dateOff) + ' · ' + this.range(sel) : '',
+      selPrice: hasSel ? 'Tarif ' + tarName(s.dateOff, sel) + ' : ' + this.money(base) : '',
+      lockLabel, lockPct: Math.round((lockLeft / 600) * 100), lockBarCls: lockLeft < 60 ? 'bar low' : 'bar',
+      releaseSel: () => set(releaseLock),
+      goOptions: go('options'),
+
+      /* tunnel */
+      optionList, rc, amountChoices, modeChoices, payIsCard: s.payMode === 'CARTE', payError: s.payError,
+      payLabel: 'Payer ' + this.money(toPay),
+      backToCalendar: go('calendar'), backToOptions: go('options', { payError: false }),
+      goPayment: go('payment', { payError: false }),
+      simRefuse: () => { set({ payError: true }); },
+      doPay: () => {
+        if (s.selSlot === null) return;
+        const id = Math.max.apply(null, s.reservations.map((r) => r.id)) + 1;
+        const code = this.genCode();
+        const res = { id, code, terrainId: s.terrainId, off: s.dateOff, hour: s.selSlot, total, paid: toPay, statut: 'CONFIRMEE', opts: chosen.map((o) => o.label) };
+        const notif = { id: s.notifs.length + 1, msg: 'Votre réservation ' + code + ' est confirmée : ' + T.nom + ', ' + this.dayShort(s.dateOff) + ', ' + this.range(s.selSlot) + '.', when: 'À l’instant', lue: false };
+        set({ reservations: s.reservations.concat([res]), notifs: [notif].concat(s.notifs), lastId: id, screen: 'confirm', selSlot: null, lockLeft: null, opts: {}, payError: false, payAmt: 'TOTAL', payMode: 'CARTE' });
+      },
+
+      /* confirmation */
+      cf, qr: lr ? this.qrCells(lr.code) : [],
+
+      /* mes réservations */
+      mineTabs, mineList, mineEmpty: mineList.length === 0, mineEmptyText: emptyTexts[s.mineTab],
+      activeCount: this.activeCount(), activeChipCls: this.activeCount() >= 3 ? 'chip warn' : 'chip ok',
+      hasCancel: !!cr, cm, closeCancel: () => set({ cancelId: null }),
+      confirmCancel: () => {
+        if (!cr) return;
+        const rf = this.refund(cr);
+        const upd = s.reservations.map((r) => (r.id === cr.id ? Object.assign({}, r, { statut: 'ANNULEE', refunded: rf.amount }) : r));
+        const notif = { id: s.notifs.length + 1, msg: 'Votre réservation ' + cr.code + ' est annulée. Remboursement : ' + this.money(rf.amount) + '.', when: 'À l’instant', lue: false };
+        set({ reservations: upd, notifs: [notif].concat(s.notifs), cancelId: null });
+        this.showToast('Réservation annulée. Remboursement : ' + this.money(rf.amount) + '. Le créneau est libéré.');
+      },
+
+      /* verrou expiré */
+      expired: s.expired, closeExpired: () => set({ expired: false, screen: 'calendar' }),
+
+      /* profil */
+      notifList, readAll: () => set({ notifs: s.notifs.map((n) => Object.assign({}, n, { lue: true })) }),
+      saveProfile: () => this.showToast('Profil enregistré.'),
+      savePwd: () => this.showToast('Mot de passe modifié.'),
+
+      hasToast: !!s.toast, toast: s.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>
