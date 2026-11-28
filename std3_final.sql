@@ -78,14 +78,13 @@ CREATE TABLE reservation (
         NOT NULL DEFAULT 'EN_ATTENTE',
     montant_total DECIMAL(10,2) NOT NULL DEFAULT 0.00,
     date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    arrivee_validee BOOLEAN NOT NULL DEFAULT FALSE,   -- check-in du client (BF-28)
-    cree_par INT NULL,                                -- agent/admin si reservation par telephone (BF-25)
+    arrivee_validee BOOLEAN NOT NULL DEFAULT FALSE, 
+    cree_par INT NULL,                              
 
-    -- Filet de securite RG-01 : un creneau ne peut avoir qu'une seule
-    -- reservation active (EN_ATTENTE ou CONFIRMEE). NULL = non active.
+    
     creneau_actif INT GENERATED ALWAYS AS (
         CASE WHEN statut IN ('EN_ATTENTE','CONFIRMEE') THEN id_creneau ELSE NULL END
-    );
+    )stored,
 
     CONSTRAINT fk_reservation_client FOREIGN KEY (id_client)
         REFERENCES utilisateur(id) ON DELETE RESTRICT,
@@ -266,7 +265,7 @@ INSERT INTO notification (id_utilisateur, message) VALUES
 INSERT INTO journal (id_utilisateur, action, details, date_action) VALUES
 (2, 'ANNULATION',      'Reservation RZ3X5P9C annulee par le client',          '2026-11-27 10:00:00'),
 (2, 'REMBOURSEMENT',   'Reservation RZ3X5P9C : 160.00 DT rembourses (100 %)', '2026-11-27 10:00:00'),
-(1, 'BLOCAGE_CRENEAU', 'Creneau 5 bloque (maintenance)',                     ,'2026-11-27 11:00:00');
+(1, 'BLOCAGE_CRENEAU', 'Creneau 5 bloque (maintenance)',                      ,'2026-11-27 11:00:00');
 SHOW TABLES;   
 SELECT * FROM utilisateur;
 SELECT * FROM terrain;
