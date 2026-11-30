@@ -1,0 +1,60 @@
+<html>
+<head>
+<title>DemoReservation.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #5f826b; font-style: italic;}
+.s4 { color: #2aacb8;}
+.s5 { color: #7a7e85;}
+.s6 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+DemoReservation.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">service</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">ModePaiement</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+
+<span class="s3">/**</span>
+ <span class="s3">* Essai manuel du parcours de reservation (clic droit &gt; Run 'DemoReservation.main()').</span>
+ <span class="s3">* ATTENTION : il MODIFIE la base (le creneau 1 devient reserve).</span>
+ <span class="s3">* Pour revenir a l'etat initial, relancez le script SQL complet dans Workbench.</span>
+ <span class="s3">*/</span>
+<span class="s0">public class </span><span class="s1">DemoReservation </span><span class="s2">{</span>
+
+    <span class="s0">public static void </span><span class="s1">main</span><span class="s2">(</span><span class="s1">String</span><span class="s2">[] </span><span class="s1">args</span><span class="s2">) {</span>
+        <span class="s1">ReservationService service </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ReservationService</span><span class="s2">();</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">ChoixOption</span><span class="s2">&gt; </span><span class="s1">options </span><span class="s2">= </span><span class="s1">List</span><span class="s2">.</span><span class="s1">of</span><span class="s2">(</span><span class="s0">new </span><span class="s1">ChoixOption</span><span class="s2">(</span><span class="s4">1</span><span class="s2">, </span><span class="s4">1</span><span class="s2">)); </span><span class="s5">// 1 eclairage nocturne</span>
+
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s6">&quot;Prix creneau 1 + eclairage : &quot; </span><span class="s2">+ </span><span class="s1">service</span><span class="s2">.</span><span class="s1">calculerPrix</span><span class="s2">(</span><span class="s4">1</span><span class="s2">, </span><span class="s1">options</span><span class="s2">)); </span><span class="s5">// 130.00</span>
+
+        <span class="s5">// Sami (id 2) reserve le creneau 1 : il est verrouille 10 minutes</span>
+        <span class="s1">ResultatReservation res </span><span class="s2">= </span><span class="s1">service</span><span class="s2">.</span><span class="s1">reserver</span><span class="s2">(</span><span class="s4">2</span><span class="s2">, </span><span class="s4">1</span><span class="s2">, </span><span class="s1">options</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s6">&quot;Reservation en attente : &quot; </span><span class="s2">+ </span><span class="s1">res</span><span class="s2">.</span><span class="s1">reservation</span><span class="s2">());</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s6">&quot;Verrou jusqu'a : &quot; </span><span class="s2">+ </span><span class="s1">res</span><span class="s2">.</span><span class="s1">verrouJusqua</span><span class="s2">());</span>
+
+        <span class="s5">// Karim (id 3) essaie le meme creneau : refuse</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s1">service</span><span class="s2">.</span><span class="s1">reserver</span><span class="s2">(</span><span class="s4">3</span><span class="s2">, </span><span class="s4">1</span><span class="s2">, </span><span class="s1">List</span><span class="s2">.</span><span class="s1">of</span><span class="s2">());</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s6">&quot;ERREUR : la double reservation a ete acceptee !&quot;</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">ReservationException e</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s6">&quot;Karim refuse : &quot; </span><span class="s2">+ </span><span class="s1">e</span><span class="s2">.</span><span class="s1">getMessage</span><span class="s2">());</span>
+        <span class="s2">}</span>
+
+        <span class="s5">// Sami paie</span>
+        <span class="s1">ResultatPaiement paiement </span><span class="s2">= </span><span class="s1">service</span><span class="s2">.</span><span class="s1">payer</span><span class="s2">(</span><span class="s1">res</span><span class="s2">.</span><span class="s1">reservation</span><span class="s2">().</span><span class="s1">getId</span><span class="s2">(), </span><span class="s1">ModePaiement</span><span class="s2">.</span><span class="s1">CARTE</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s1">paiement</span><span class="s2">.</span><span class="s1">message</span><span class="s2">() + </span><span class="s6">&quot; Code : &quot; </span><span class="s2">+ </span><span class="s1">paiement</span><span class="s2">.</span><span class="s1">reservation</span><span class="s2">().</span><span class="s1">getCode</span><span class="s2">()</span>
+                <span class="s2">+ </span><span class="s6">&quot; - statut : &quot; </span><span class="s2">+ </span><span class="s1">paiement</span><span class="s2">.</span><span class="s1">reservation</span><span class="s2">().</span><span class="s1">getStatut</span><span class="s2">());</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

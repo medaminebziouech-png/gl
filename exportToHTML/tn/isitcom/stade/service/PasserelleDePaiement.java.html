@@ -1,0 +1,36 @@
+<html>
+<head>
+<title>PasserelleDePaiement.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #5f826b; font-style: italic;}
+.s4 { color: #67a37c; font-style: italic;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+PasserelleDePaiement.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">service</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">ModePaiement</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">math</span><span class="s2">.</span><span class="s1">BigDecimal</span><span class="s2">;</span>
+
+<span class="s3">/**</span>
+ <span class="s3">* Systeme de paiement externe (simule dans ce projet).</span>
+ <span class="s3">* Le Membre C peut fournir sa propre implementation (PaiementService) ;</span>
+ <span class="s3">* ReservationService n'a besoin que de cette methode.</span>
+ <span class="s3">*/</span>
+<span class="s0">public interface </span><span class="s1">PasserelleDePaiement </span><span class="s2">{</span>
+
+    <span class="s3">/** </span><span class="s4">@return </span><span class="s3">true si le paiement est accepte, false s'il est refuse */</span>
+    <span class="s0">boolean </span><span class="s1">payer</span><span class="s2">(</span><span class="s1">BigDecimal montant</span><span class="s2">, </span><span class="s1">ModePaiement mode</span><span class="s2">);</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

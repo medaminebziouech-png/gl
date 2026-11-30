@@ -1,0 +1,43 @@
+<html>
+<head>
+<title>PaiementSimule.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #5f826b; font-style: italic;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+PaiementSimule.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">service</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">ModePaiement</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">math</span><span class="s2">.</span><span class="s1">BigDecimal</span><span class="s2">;</span>
+
+<span class="s3">/** Paiement simule : accepte toujours, ou refuse toujours si on le demande (tests). */</span>
+<span class="s0">public class </span><span class="s1">PaiementSimule </span><span class="s0">implements </span><span class="s1">PasserelleDePaiement </span><span class="s2">{</span>
+
+    <span class="s0">private final boolean </span><span class="s1">refuser</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">PaiementSimule</span><span class="s2">() {</span>
+        <span class="s0">this</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">PaiementSimule</span><span class="s2">(</span><span class="s0">boolean </span><span class="s1">refuser</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">refuser </span><span class="s2">= </span><span class="s1">refuser</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s1">@Override</span>
+    <span class="s0">public boolean </span><span class="s1">payer</span><span class="s2">(</span><span class="s1">BigDecimal montant</span><span class="s2">, </span><span class="s1">ModePaiement mode</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s2">!</span><span class="s1">refuser</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

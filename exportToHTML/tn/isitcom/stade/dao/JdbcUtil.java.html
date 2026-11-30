@@ -1,0 +1,61 @@
+<html>
+<head>
+<title>JdbcUtil.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #5f826b; font-style: italic;}
+.s4 { color: #2aacb8;}
+.s5 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+JdbcUtil.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">PreparedStatement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">ResultSet</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">SQLException</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Timestamp</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Types</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">LocalDateTime</span><span class="s2">;</span>
+
+<span class="s3">/** Petits outils JDBC partages par tous les DAO. */</span>
+<span class="s0">public final class </span><span class="s1">JdbcUtil </span><span class="s2">{</span>
+
+    <span class="s0">private </span><span class="s1">JdbcUtil</span><span class="s2">() { }</span>
+
+    <span class="s3">/** Lit une colonne DATETIME (peut etre NULL). */</span>
+    <span class="s0">public static </span><span class="s1">LocalDateTime dateTime</span><span class="s2">(</span><span class="s1">ResultSet rs</span><span class="s2">, </span><span class="s1">String colonne</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">Timestamp t </span><span class="s2">= </span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getTimestamp</span><span class="s2">(</span><span class="s1">colonne</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">t </span><span class="s2">== </span><span class="s0">null </span><span class="s2">? </span><span class="s0">null </span><span class="s2">: </span><span class="s1">t</span><span class="s2">.</span><span class="s1">toLocalDateTime</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Ecrit un entier qui peut etre NULL. */</span>
+    <span class="s0">public static void </span><span class="s1">setIntOuNull</span><span class="s2">(</span><span class="s1">PreparedStatement ps</span><span class="s2">, </span><span class="s0">int </span><span class="s1">index</span><span class="s2">, </span><span class="s1">Integer valeur</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">valeur </span><span class="s2">== </span><span class="s0">null</span><span class="s2">) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setNull</span><span class="s2">(</span><span class="s1">index</span><span class="s2">, </span><span class="s1">Types</span><span class="s2">.</span><span class="s1">INTEGER</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s1">index</span><span class="s2">, </span><span class="s1">valeur</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Execute un INSERT (cree avec RETURN_GENERATED_KEYS) et renvoie l'id genere. */</span>
+    <span class="s0">public static int </span><span class="s1">insererEtRecupererCle</span><span class="s2">(</span><span class="s1">PreparedStatement ps</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">ps</span><span class="s2">.</span><span class="s1">executeUpdate</span><span class="s2">();</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">ResultSet cles </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">getGeneratedKeys</span><span class="s2">()) {</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">cles</span><span class="s2">.</span><span class="s1">next</span><span class="s2">()) {</span>
+                <span class="s0">return </span><span class="s1">cles</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s4">1</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">throw new </span><span class="s1">SQLException</span><span class="s2">(</span><span class="s5">&quot;Aucune cle generee par l'INSERT&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

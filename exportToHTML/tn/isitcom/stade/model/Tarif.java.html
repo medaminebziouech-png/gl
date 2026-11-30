@@ -1,0 +1,55 @@
+<html>
+<head>
+<title>Tarif.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #5f826b; font-style: italic;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Tarif.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">math</span><span class="s2">.</span><span class="s1">BigDecimal</span><span class="s2">;</span>
+
+<span class="s3">/** Prix d'un terrain selon le type de jour et la tranche horaire (table tarif, RG-09). */</span>
+<span class="s0">public class </span><span class="s1">Tarif </span><span class="s2">{</span>
+
+    <span class="s0">private int </span><span class="s1">id</span><span class="s2">;</span>
+    <span class="s0">private int </span><span class="s1">idTerrain</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">TypeJour typeJour</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">Tranche tranche</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">BigDecimal prix</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">Tarif</span><span class="s2">() { }</span>
+
+    <span class="s0">public int </span><span class="s1">getId</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">id</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setId</span><span class="s2">(</span><span class="s0">int </span><span class="s1">id</span><span class="s2">) { </span><span class="s0">this</span><span class="s2">.</span><span class="s1">id </span><span class="s2">= </span><span class="s1">id</span><span class="s2">; }</span>
+
+    <span class="s0">public int </span><span class="s1">getIdTerrain</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">idTerrain</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setIdTerrain</span><span class="s2">(</span><span class="s0">int </span><span class="s1">idTerrain</span><span class="s2">) { </span><span class="s0">this</span><span class="s2">.</span><span class="s1">idTerrain </span><span class="s2">= </span><span class="s1">idTerrain</span><span class="s2">; }</span>
+
+    <span class="s0">public </span><span class="s1">TypeJour getTypeJour</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">typeJour</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setTypeJour</span><span class="s2">(</span><span class="s1">TypeJour typeJour</span><span class="s2">) { </span><span class="s0">this</span><span class="s2">.</span><span class="s1">typeJour </span><span class="s2">= </span><span class="s1">typeJour</span><span class="s2">; }</span>
+
+    <span class="s0">public </span><span class="s1">Tranche getTranche</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">tranche</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setTranche</span><span class="s2">(</span><span class="s1">Tranche tranche</span><span class="s2">) { </span><span class="s0">this</span><span class="s2">.</span><span class="s1">tranche </span><span class="s2">= </span><span class="s1">tranche</span><span class="s2">; }</span>
+
+    <span class="s0">public </span><span class="s1">BigDecimal getPrix</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">prix</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setPrix</span><span class="s2">(</span><span class="s1">BigDecimal prix</span><span class="s2">) { </span><span class="s0">this</span><span class="s2">.</span><span class="s1">prix </span><span class="s2">= </span><span class="s1">prix</span><span class="s2">; }</span>
+
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">String toString</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s4">&quot;Tarif{&quot; </span><span class="s2">+ </span><span class="s4">&quot;id=&quot; </span><span class="s2">+ </span><span class="s1">id </span><span class="s2">+ </span><span class="s4">&quot;, &quot; </span><span class="s2">+ </span><span class="s4">&quot;idTerrain=&quot; </span><span class="s2">+ </span><span class="s1">idTerrain </span><span class="s2">+ </span><span class="s4">&quot;, &quot; </span><span class="s2">+ </span><span class="s4">&quot;typeJour=&quot; </span><span class="s2">+ </span><span class="s1">typeJour </span><span class="s2">+ </span><span class="s4">&quot;, &quot; </span><span class="s2">+ </span><span class="s4">&quot;tranche=&quot; </span><span class="s2">+ </span><span class="s1">tranche </span><span class="s2">+ </span><span class="s4">&quot;, &quot; </span><span class="s2">+ </span><span class="s4">&quot;prix=&quot; </span><span class="s2">+ </span><span class="s1">prix </span><span class="s2">+ </span><span class="s4">&quot;}&quot;</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

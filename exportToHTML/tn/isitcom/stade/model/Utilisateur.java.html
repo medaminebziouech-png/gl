@@ -1,0 +1,71 @@
+<html>
+<head>
+<title>Utilisateur.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #5f826b; font-style: italic;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Utilisateur.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">LocalDateTime</span><span class="s2">;</span>
+
+<span class="s3">/** Compte d'un client, d'un agent d'accueil ou d'un administrateur (table utilisateur). */</span>
+<span class="s0">public class </span><span class="s1">Utilisateur </span><span class="s2">{</span>
+
+    <span class="s0">private int </span><span class="s1">id</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String nom</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String prenom</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String email</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String motDePasseHash</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String telephone</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">Role role</span><span class="s2">;</span>
+    <span class="s0">private boolean </span><span class="s1">actif</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">LocalDateTime dateCreation</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">Utilisateur</span><span class="s2">() { }</span>
+
+    <span class="s0">public int </span><span class="s1">getId</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">id</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setId</span><span class="s2">(</span><span class="s0">int </span><span class="s1">id</span><span class="s2">) { </span><span class="s0">this</span><span class="s2">.</span><span class="s1">id </span><span class="s2">= </span><span class="s1">id</span><span class="s2">; }</span>
+
+    <span class="s0">public </span><span class="s1">String getNom</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">nom</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setNom</span><span class="s2">(</span><span class="s1">String nom</span><span class="s2">) { </span><span class="s0">this</span><span class="s2">.</span><span class="s1">nom </span><span class="s2">= </span><span class="s1">nom</span><span class="s2">; }</span>
+
+    <span class="s0">public </span><span class="s1">String getPrenom</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">prenom</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setPrenom</span><span class="s2">(</span><span class="s1">String prenom</span><span class="s2">) { </span><span class="s0">this</span><span class="s2">.</span><span class="s1">prenom </span><span class="s2">= </span><span class="s1">prenom</span><span class="s2">; }</span>
+
+    <span class="s0">public </span><span class="s1">String getEmail</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">email</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setEmail</span><span class="s2">(</span><span class="s1">String email</span><span class="s2">) { </span><span class="s0">this</span><span class="s2">.</span><span class="s1">email </span><span class="s2">= </span><span class="s1">email</span><span class="s2">; }</span>
+
+    <span class="s0">public </span><span class="s1">String getMotDePasseHash</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">motDePasseHash</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setMotDePasseHash</span><span class="s2">(</span><span class="s1">String motDePasseHash</span><span class="s2">) { </span><span class="s0">this</span><span class="s2">.</span><span class="s1">motDePasseHash </span><span class="s2">= </span><span class="s1">motDePasseHash</span><span class="s2">; }</span>
+
+    <span class="s0">public </span><span class="s1">String getTelephone</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">telephone</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setTelephone</span><span class="s2">(</span><span class="s1">String telephone</span><span class="s2">) { </span><span class="s0">this</span><span class="s2">.</span><span class="s1">telephone </span><span class="s2">= </span><span class="s1">telephone</span><span class="s2">; }</span>
+
+    <span class="s0">public </span><span class="s1">Role getRole</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">role</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setRole</span><span class="s2">(</span><span class="s1">Role role</span><span class="s2">) { </span><span class="s0">this</span><span class="s2">.</span><span class="s1">role </span><span class="s2">= </span><span class="s1">role</span><span class="s2">; }</span>
+
+    <span class="s0">public boolean </span><span class="s1">isActif</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">actif</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setActif</span><span class="s2">(</span><span class="s0">boolean </span><span class="s1">actif</span><span class="s2">) { </span><span class="s0">this</span><span class="s2">.</span><span class="s1">actif </span><span class="s2">= </span><span class="s1">actif</span><span class="s2">; }</span>
+
+    <span class="s0">public </span><span class="s1">LocalDateTime getDateCreation</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">dateCreation</span><span class="s2">; }</span>
+    <span class="s0">public void </span><span class="s1">setDateCreation</span><span class="s2">(</span><span class="s1">LocalDateTime dateCreation</span><span class="s2">) { </span><span class="s0">this</span><span class="s2">.</span><span class="s1">dateCreation </span><span class="s2">= </span><span class="s1">dateCreation</span><span class="s2">; }</span>
+
+    <span class="s1">@Override</span>
+    <span class="s0">public </span><span class="s1">String toString</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s4">&quot;Utilisateur{&quot; </span><span class="s2">+ </span><span class="s4">&quot;id=&quot; </span><span class="s2">+ </span><span class="s1">id </span><span class="s2">+ </span><span class="s4">&quot;, &quot; </span><span class="s2">+ </span><span class="s4">&quot;nom=&quot; </span><span class="s2">+ </span><span class="s1">nom </span><span class="s2">+ </span><span class="s4">&quot;, &quot; </span><span class="s2">+ </span><span class="s4">&quot;prenom=&quot; </span><span class="s2">+ </span><span class="s1">prenom </span><span class="s2">+ </span><span class="s4">&quot;, &quot; </span><span class="s2">+ </span><span class="s4">&quot;email=&quot; </span><span class="s2">+ </span><span class="s1">email </span><span class="s2">+ </span><span class="s4">&quot;, &quot; </span><span class="s2">+ </span><span class="s4">&quot;telephone=&quot; </span><span class="s2">+ </span><span class="s1">telephone </span><span class="s2">+ </span><span class="s4">&quot;, &quot; </span><span class="s2">+ </span><span class="s4">&quot;role=&quot; </span><span class="s2">+ </span><span class="s1">role </span><span class="s2">+ </span><span class="s4">&quot;, &quot; </span><span class="s2">+ </span><span class="s4">&quot;actif=&quot; </span><span class="s2">+ </span><span class="s1">actif </span><span class="s2">+ </span><span class="s4">&quot;, &quot; </span><span class="s2">+ </span><span class="s4">&quot;dateCreation=&quot; </span><span class="s2">+ </span><span class="s1">dateCreation </span><span class="s2">+ </span><span class="s4">&quot;}&quot;</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

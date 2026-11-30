@@ -1,0 +1,412 @@
+<html>
+<head>
+<title>ReservationService.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #5f826b; font-style: italic;}
+.s4 { color: #6aab73;}
+.s5 { color: #67a37c; font-style: italic;}
+.s6 { color: #7a7e85;}
+.s7 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ReservationService.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">service</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">.</span><span class="s1">CreneauDAO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">.</span><span class="s1">NotificationDAO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">.</span><span class="s1">OptionPayanteDAO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">.</span><span class="s1">PaiementDAO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">.</span><span class="s1">ParametreDAO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">.</span><span class="s1">ReservationDAO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">.</span><span class="s1">ReservationOptionDAO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">.</span><span class="s1">TarifDAO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">.</span><span class="s1">TerrainDAO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">.</span><span class="s1">UtilisateurDAO</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Creneau</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">ModePaiement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">OptionPayante</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Paiement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Reservation</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">ReservationOption</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">StatutPaiement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">StatutReservation</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Tarif</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Terrain</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Tranche</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">TypeJour</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Utilisateur</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">DatabaseConnection</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">math</span><span class="s2">.</span><span class="s1">BigDecimal</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">security</span><span class="s2">.</span><span class="s1">SecureRandom</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Connection</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">SQLException</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">Clock</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">DayOfWeek</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">LocalDate</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">LocalDateTime</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">LocalTime</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">format</span><span class="s2">.</span><span class="s1">DateTimeFormatter</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">LinkedHashMap</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Map</span><span class="s2">;</span>
+
+<span class="s3">/**</span>
+ <span class="s3">* Regles de gestion de la reservation (RG-01 a RG-03, RG-07, RG-09 a RG-11).</span>
+ <span class="s3">* Ce service ne contient pas de SQL : il appelle les DAO. Chaque operation</span>
+ <span class="s3">* s'execute dans UNE transaction (commit si tout reussit, rollback sinon).</span>
+ <span class="s3">*</span>
+ <span class="s3">* Parcours : reserver() verrouille le creneau et cree la reservation EN_ATTENTE,</span>
+ <span class="s3">* puis payer() confirme (ou abandonner() libere le creneau).</span>
+ <span class="s3">*/</span>
+<span class="s0">public class </span><span class="s1">ReservationService </span><span class="s2">{</span>
+
+    <span class="s0">private static final </span><span class="s1">String ALPHABET </span><span class="s2">= </span><span class="s4">&quot;ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&quot;</span><span class="s2">;</span>
+    <span class="s0">private static final </span><span class="s1">DateTimeFormatter FORMAT_NOTIF </span><span class="s2">= </span><span class="s1">DateTimeFormatter</span><span class="s2">.</span><span class="s1">ofPattern</span><span class="s2">(</span><span class="s4">&quot;dd/MM/yyyy HH:mm&quot;</span><span class="s2">);</span>
+
+    <span class="s0">private final </span><span class="s1">Clock clock</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">PasserelleDePaiement passerelle</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">SecureRandom hasard </span><span class="s2">= </span><span class="s0">new </span><span class="s1">SecureRandom</span><span class="s2">();</span>
+
+    <span class="s0">private final </span><span class="s1">CreneauDAO creneauDAO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">CreneauDAO</span><span class="s2">();</span>
+    <span class="s0">private final </span><span class="s1">ReservationDAO reservationDAO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ReservationDAO</span><span class="s2">();</span>
+    <span class="s0">private final </span><span class="s1">ReservationOptionDAO reservationOptionDAO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ReservationOptionDAO</span><span class="s2">();</span>
+    <span class="s0">private final </span><span class="s1">PaiementDAO paiementDAO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">PaiementDAO</span><span class="s2">();</span>
+    <span class="s0">private final </span><span class="s1">TerrainDAO terrainDAO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">TerrainDAO</span><span class="s2">();</span>
+    <span class="s0">private final </span><span class="s1">TarifDAO tarifDAO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">TarifDAO</span><span class="s2">();</span>
+    <span class="s0">private final </span><span class="s1">OptionPayanteDAO optionDAO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">OptionPayanteDAO</span><span class="s2">();</span>
+    <span class="s0">private final </span><span class="s1">ParametreDAO parametreDAO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ParametreDAO</span><span class="s2">();</span>
+    <span class="s0">private final </span><span class="s1">UtilisateurDAO utilisateurDAO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">UtilisateurDAO</span><span class="s2">();</span>
+    <span class="s0">private final </span><span class="s1">NotificationDAO notificationDAO </span><span class="s2">= </span><span class="s0">new </span><span class="s1">NotificationDAO</span><span class="s2">();</span>
+
+    <span class="s3">/** Utilise l'heure reelle et un paiement simule qui accepte toujours. */</span>
+    <span class="s0">public </span><span class="s1">ReservationService</span><span class="s2">() {</span>
+        <span class="s0">this</span><span class="s2">(</span><span class="s1">Clock</span><span class="s2">.</span><span class="s1">systemDefaultZone</span><span class="s2">(), </span><span class="s0">new </span><span class="s1">PaiementSimule</span><span class="s2">());</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** </span><span class="s5">@param </span><span class="s3">clock horloge (permet de simuler l'heure dans les tests) */</span>
+    <span class="s0">public </span><span class="s1">ReservationService</span><span class="s2">(</span><span class="s1">Clock clock</span><span class="s2">, </span><span class="s1">PasserelleDePaiement passerelle</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">clock </span><span class="s2">= </span><span class="s1">clock</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">passerelle </span><span class="s2">= </span><span class="s1">passerelle</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s6">// =====================================================================</span>
+    <span class="s6">//  Consultation (BF-04 a BF-06, BF-10, BF-12)</span>
+    <span class="s6">// =====================================================================</span>
+
+    <span class="s3">/** Grille du calendrier : tous les creneaux du terrain ce jour-la, avec leur statut. */</span>
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Creneau</span><span class="s2">&gt; </span><span class="s1">calendrier</span><span class="s2">(</span><span class="s0">int </span><span class="s1">idTerrain</span><span class="s2">, </span><span class="s1">LocalDate date</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">transaction</span><span class="s2">(</span><span class="s1">conn -&gt; creneauDAO</span><span class="s2">.</span><span class="s1">findByTerrainEtDate</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">idTerrain</span><span class="s2">, </span><span class="s1">date</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Creneaux reservables ce jour-la (libres et respectant le delai de RG-03). */</span>
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Creneau</span><span class="s2">&gt; </span><span class="s1">creneauxDisponibles</span><span class="s2">(</span><span class="s0">int </span><span class="s1">idTerrain</span><span class="s2">, </span><span class="s1">LocalDate date</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">transaction</span><span class="s2">(</span><span class="s1">conn -&gt; </span><span class="s2">{</span>
+            <span class="s0">int </span><span class="s1">minHeures </span><span class="s2">= </span><span class="s1">parametre</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s4">&quot;RESERVATION_MIN_HEURES&quot;</span><span class="s2">, </span><span class="s7">2</span><span class="s2">);</span>
+            <span class="s0">int </span><span class="s1">maxJours </span><span class="s2">= </span><span class="s1">parametre</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s4">&quot;RESERVATION_MAX_JOURS&quot;</span><span class="s2">, </span><span class="s7">30</span><span class="s2">);</span>
+            <span class="s1">LocalDateTime maintenant </span><span class="s2">= </span><span class="s1">LocalDateTime</span><span class="s2">.</span><span class="s1">now</span><span class="s2">(</span><span class="s1">clock</span><span class="s2">);</span>
+            <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Creneau</span><span class="s2">&gt; </span><span class="s1">resultat </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+            <span class="s0">for </span><span class="s2">(</span><span class="s1">Creneau c </span><span class="s2">: </span><span class="s1">creneauDAO</span><span class="s2">.</span><span class="s1">findDisponibles</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">idTerrain</span><span class="s2">, </span><span class="s1">date</span><span class="s2">)) {</span>
+                <span class="s1">LocalDateTime debut </span><span class="s2">= </span><span class="s1">LocalDateTime</span><span class="s2">.</span><span class="s1">of</span><span class="s2">(</span><span class="s1">c</span><span class="s2">.</span><span class="s1">getDateCreneau</span><span class="s2">(), </span><span class="s1">c</span><span class="s2">.</span><span class="s1">getHeureDebut</span><span class="s2">());</span>
+                <span class="s0">if </span><span class="s2">(!</span><span class="s1">debut</span><span class="s2">.</span><span class="s1">isBefore</span><span class="s2">(</span><span class="s1">maintenant</span><span class="s2">.</span><span class="s1">plusHours</span><span class="s2">(</span><span class="s1">minHeures</span><span class="s2">))</span>
+                        <span class="s2">&amp;&amp; !</span><span class="s1">debut</span><span class="s2">.</span><span class="s1">isAfter</span><span class="s2">(</span><span class="s1">maintenant</span><span class="s2">.</span><span class="s1">plusDays</span><span class="s2">(</span><span class="s1">maxJours</span><span class="s2">))) {</span>
+                    <span class="s1">resultat</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">c</span><span class="s2">);</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+            <span class="s0">return </span><span class="s1">resultat</span><span class="s2">;</span>
+        <span class="s2">});</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Prix total affiche dans le recapitulatif avant confirmation (RG-09, BF-10). */</span>
+    <span class="s0">public </span><span class="s1">BigDecimal calculerPrix</span><span class="s2">(</span><span class="s0">int </span><span class="s1">idCreneau</span><span class="s2">, </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">ChoixOption</span><span class="s2">&gt; </span><span class="s1">options</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">transaction</span><span class="s2">(</span><span class="s1">conn -&gt; </span><span class="s2">{</span>
+            <span class="s1">Creneau creneau </span><span class="s2">= </span><span class="s1">chargerCreneau</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">idCreneau</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">prixTotal</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">creneau</span><span class="s2">, </span><span class="s1">chargerOptions</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">options</span><span class="s2">));</span>
+        <span class="s2">});</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Toutes les reservations d'un client (ecran &quot;Mes reservations&quot;). */</span>
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Reservation</span><span class="s2">&gt; </span><span class="s1">mesReservations</span><span class="s2">(</span><span class="s0">int </span><span class="s1">idClient</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">transaction</span><span class="s2">(</span><span class="s1">conn -&gt; reservationDAO</span><span class="s2">.</span><span class="s1">findByClient</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">idClient</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s6">// =====================================================================</span>
+    <span class="s6">//  Reservation</span>
+    <span class="s6">// =====================================================================</span>
+
+    <span class="s3">/** Reservation faite par le client lui-meme. */</span>
+    <span class="s0">public </span><span class="s1">ResultatReservation reserver</span><span class="s2">(</span><span class="s0">int </span><span class="s1">idClient</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idCreneau</span><span class="s2">, </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">ChoixOption</span><span class="s2">&gt; </span><span class="s1">options</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">reserver</span><span class="s2">(</span><span class="s1">idClient</span><span class="s2">, </span><span class="s1">idCreneau</span><span class="s2">, </span><span class="s1">options</span><span class="s2">, </span><span class="s0">null</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/**</span>
+     <span class="s3">* Verrouille le creneau et cree une reservation EN_ATTENTE.</span>
+     <span class="s3">* Le verrouillage est un UPDATE conditionnel atomique : si deux clients cliquent</span>
+     <span class="s3">* en meme temps, un seul l'obtient et l'autre recoit &quot;creneau indisponible&quot;.</span>
+     <span class="s3">*</span>
+     <span class="s3">* </span><span class="s5">@param </span><span class="s3">creePar identifiant de l'agent ou de l'administrateur pour une reservation</span>
+     <span class="s3">*                prise par telephone (BF-25), sinon null</span>
+     <span class="s3">*/</span>
+    <span class="s0">public </span><span class="s1">ResultatReservation reserver</span><span class="s2">(</span><span class="s0">int </span><span class="s1">idClient</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idCreneau</span><span class="s2">,</span>
+                                        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">ChoixOption</span><span class="s2">&gt; </span><span class="s1">options</span><span class="s2">, </span><span class="s1">Integer creePar</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">transaction</span><span class="s2">(</span><span class="s1">conn -&gt; </span><span class="s2">{</span>
+            <span class="s6">// RG-11 : un compte bloque ne peut pas reserver</span>
+            <span class="s1">Utilisateur client </span><span class="s2">= </span><span class="s1">utilisateurDAO</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">idClient</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s0">new </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s4">&quot;Client introuvable.&quot;</span><span class="s2">));</span>
+            <span class="s0">if </span><span class="s2">(!</span><span class="s1">client</span><span class="s2">.</span><span class="s1">isActif</span><span class="s2">()) {</span>
+                <span class="s0">throw new </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s4">&quot;Votre compte est bloque : reservation impossible.&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+
+            <span class="s1">Creneau creneau </span><span class="s2">= </span><span class="s1">chargerCreneau</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">idCreneau</span><span class="s2">);</span>
+            <span class="s1">Terrain terrain </span><span class="s2">= </span><span class="s1">terrainDAO</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">creneau</span><span class="s2">.</span><span class="s1">getIdTerrain</span><span class="s2">())</span>
+                    <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s0">new </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s4">&quot;Terrain introuvable.&quot;</span><span class="s2">));</span>
+            <span class="s0">if </span><span class="s2">(!</span><span class="s1">terrain</span><span class="s2">.</span><span class="s1">isActif</span><span class="s2">()) {</span>
+                <span class="s0">throw new </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s4">&quot;Ce terrain n'est pas ouvert a la reservation.&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+
+            <span class="s6">// RG-03 : au plus tard N heures avant, au plus tot N jours avant</span>
+            <span class="s1">verifierDelai</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">creneau</span><span class="s2">);</span>
+
+            <span class="s6">// RG-10 : limite de reservations actives</span>
+            <span class="s0">int </span><span class="s1">maxActives </span><span class="s2">= </span><span class="s1">parametre</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s4">&quot;MAX_RESERVATIONS_ACTIVES&quot;</span><span class="s2">, </span><span class="s7">3</span><span class="s2">);</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">reservationDAO</span><span class="s2">.</span><span class="s1">compterActives</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">idClient</span><span class="s2">) &gt;= </span><span class="s1">maxActives</span><span class="s2">) {</span>
+                <span class="s0">throw new </span><span class="s1">ReservationException</span><span class="s2">(</span>
+                        <span class="s4">&quot;Limite atteinte : &quot; </span><span class="s2">+ </span><span class="s1">maxActives </span><span class="s2">+ </span><span class="s4">&quot; reservations actives au maximum.&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+
+            <span class="s6">// RG-09 : prix (valide aussi les options choisies)</span>
+            <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">LigneOption</span><span class="s2">&gt; </span><span class="s1">lignes </span><span class="s2">= </span><span class="s1">chargerOptions</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">options</span><span class="s2">);</span>
+            <span class="s1">BigDecimal total </span><span class="s2">= </span><span class="s1">prixTotal</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">creneau</span><span class="s2">, </span><span class="s1">lignes</span><span class="s2">);</span>
+
+            <span class="s6">// RG-01 / RG-07 : verrouillage atomique</span>
+            <span class="s0">int </span><span class="s1">dureeVerrou </span><span class="s2">= </span><span class="s1">parametre</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s4">&quot;DUREE_VERROU_MIN&quot;</span><span class="s2">, </span><span class="s7">10</span><span class="s2">);</span>
+            <span class="s0">if </span><span class="s2">(!</span><span class="s1">creneauDAO</span><span class="s2">.</span><span class="s1">verrouiller</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">idCreneau</span><span class="s2">, </span><span class="s1">dureeVerrou</span><span class="s2">)) {</span>
+                <span class="s0">throw new </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s4">&quot;Ce creneau n'est plus disponible.&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+            <span class="s6">// l'ancienne reservation EN_ATTENTE (verrou expire) ne doit plus bloquer RG-01</span>
+            <span class="s1">reservationDAO</span><span class="s2">.</span><span class="s1">expirerPourCreneau</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">idCreneau</span><span class="s2">);</span>
+
+            <span class="s1">Reservation r </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Reservation</span><span class="s2">();</span>
+            <span class="s1">r</span><span class="s2">.</span><span class="s1">setIdClient</span><span class="s2">(</span><span class="s1">idClient</span><span class="s2">);</span>
+            <span class="s1">r</span><span class="s2">.</span><span class="s1">setIdCreneau</span><span class="s2">(</span><span class="s1">idCreneau</span><span class="s2">);</span>
+            <span class="s1">r</span><span class="s2">.</span><span class="s1">setStatut</span><span class="s2">(</span><span class="s1">StatutReservation</span><span class="s2">.</span><span class="s1">EN_ATTENTE</span><span class="s2">);</span>
+            <span class="s1">r</span><span class="s2">.</span><span class="s1">setMontantTotal</span><span class="s2">(</span><span class="s1">total</span><span class="s2">);</span>
+            <span class="s1">r</span><span class="s2">.</span><span class="s1">setCreePar</span><span class="s2">(</span><span class="s1">creePar</span><span class="s2">);</span>
+            <span class="s0">int </span><span class="s1">idReservation </span><span class="s2">= </span><span class="s1">reservationDAO</span><span class="s2">.</span><span class="s1">insert</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">r</span><span class="s2">);</span>
+
+            <span class="s0">for </span><span class="s2">(</span><span class="s1">LigneOption l </span><span class="s2">: </span><span class="s1">lignes</span><span class="s2">) {</span>
+                <span class="s1">ReservationOption ro </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ReservationOption</span><span class="s2">();</span>
+                <span class="s1">ro</span><span class="s2">.</span><span class="s1">setIdReservation</span><span class="s2">(</span><span class="s1">idReservation</span><span class="s2">);</span>
+                <span class="s1">ro</span><span class="s2">.</span><span class="s1">setIdOption</span><span class="s2">(</span><span class="s1">l</span><span class="s2">.</span><span class="s1">option</span><span class="s2">().</span><span class="s1">getId</span><span class="s2">());</span>
+                <span class="s1">ro</span><span class="s2">.</span><span class="s1">setQuantite</span><span class="s2">(</span><span class="s1">l</span><span class="s2">.</span><span class="s1">quantite</span><span class="s2">());</span>
+                <span class="s1">ro</span><span class="s2">.</span><span class="s1">setPrixUnitaire</span><span class="s2">(</span><span class="s1">l</span><span class="s2">.</span><span class="s1">option</span><span class="s2">().</span><span class="s1">getPrix</span><span class="s2">()); </span><span class="s6">// prix fige a la reservation</span>
+                <span class="s1">reservationOptionDAO</span><span class="s2">.</span><span class="s1">insert</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">ro</span><span class="s2">);</span>
+            <span class="s2">}</span>
+
+            <span class="s1">LocalDateTime verrouJusqua </span><span class="s2">= </span><span class="s1">creneauDAO</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">idCreneau</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">().</span><span class="s1">getVerrouJusqua</span><span class="s2">();</span>
+            <span class="s1">Reservation creee </span><span class="s2">= </span><span class="s1">reservationDAO</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">idReservation</span><span class="s2">).</span><span class="s1">orElseThrow</span><span class="s2">();</span>
+            <span class="s0">return new </span><span class="s1">ResultatReservation</span><span class="s2">(</span><span class="s1">creee</span><span class="s2">, </span><span class="s1">verrouJusqua</span><span class="s2">);</span>
+        <span class="s2">});</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/**</span>
+     <span class="s3">* Paie une reservation EN_ATTENTE. Si le paiement est accepte : paiement enregistre,</span>
+     <span class="s3">* creneau RESERVE, reservation CONFIRMEE avec son code, notification envoyee</span>
+     <span class="s3">* (le tout dans une seule transaction). S'il est refuse : la reservation reste en</span>
+     <span class="s3">* attente jusqu'a l'expiration du verrou et le client peut reessayer.</span>
+     <span class="s3">*/</span>
+    <span class="s0">public </span><span class="s1">ResultatPaiement payer</span><span class="s2">(</span><span class="s0">int </span><span class="s1">idReservation</span><span class="s2">, </span><span class="s1">ModePaiement mode</span><span class="s2">) {</span>
+        <span class="s0">return </span><span class="s1">transaction</span><span class="s2">(</span><span class="s1">conn -&gt; </span><span class="s2">{</span>
+            <span class="s1">Reservation r </span><span class="s2">= </span><span class="s1">reservationDAO</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">idReservation</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s0">new </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s4">&quot;Reservation introuvable.&quot;</span><span class="s2">));</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">r</span><span class="s2">.</span><span class="s1">getStatut</span><span class="s2">() != </span><span class="s1">StatutReservation</span><span class="s2">.</span><span class="s1">EN_ATTENTE</span><span class="s2">) {</span>
+                <span class="s0">throw new </span><span class="s1">ReservationException</span><span class="s2">(</span>
+                        <span class="s4">&quot;Cette reservation n'est plus en attente de paiement (expiree ou deja payee).&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+
+            <span class="s1">Paiement p </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Paiement</span><span class="s2">();</span>
+            <span class="s1">p</span><span class="s2">.</span><span class="s1">setIdReservation</span><span class="s2">(</span><span class="s1">r</span><span class="s2">.</span><span class="s1">getId</span><span class="s2">());</span>
+            <span class="s1">p</span><span class="s2">.</span><span class="s1">setMontant</span><span class="s2">(</span><span class="s1">r</span><span class="s2">.</span><span class="s1">getMontantTotal</span><span class="s2">());</span>
+            <span class="s1">p</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">mode</span><span class="s2">);</span>
+
+            <span class="s0">if </span><span class="s2">(!</span><span class="s1">passerelle</span><span class="s2">.</span><span class="s1">payer</span><span class="s2">(</span><span class="s1">r</span><span class="s2">.</span><span class="s1">getMontantTotal</span><span class="s2">(), </span><span class="s1">mode</span><span class="s2">)) {</span>
+                <span class="s1">p</span><span class="s2">.</span><span class="s1">setStatut</span><span class="s2">(</span><span class="s1">StatutPaiement</span><span class="s2">.</span><span class="s1">ECHOUE</span><span class="s2">);</span>
+                <span class="s1">paiementDAO</span><span class="s2">.</span><span class="s1">insert</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">p</span><span class="s2">);</span>
+                <span class="s0">return new </span><span class="s1">ResultatPaiement</span><span class="s2">(</span><span class="s0">false</span><span class="s2">, </span><span class="s1">r</span><span class="s2">,</span>
+                        <span class="s4">&quot;Paiement refuse. Votre creneau reste verrouille jusqu'a la fin du delai : &quot;</span>
+                                <span class="s2">+ </span><span class="s4">&quot;vous pouvez reessayer.&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+
+            <span class="s1">p</span><span class="s2">.</span><span class="s1">setStatut</span><span class="s2">(</span><span class="s1">StatutPaiement</span><span class="s2">.</span><span class="s1">REUSSI</span><span class="s2">);</span>
+            <span class="s1">paiementDAO</span><span class="s2">.</span><span class="s1">insert</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">p</span><span class="s2">);</span>
+
+            <span class="s6">// echoue (donc rollback) si le verrou de 10 minutes a expire</span>
+            <span class="s0">if </span><span class="s2">(!</span><span class="s1">creneauDAO</span><span class="s2">.</span><span class="s1">marquerReserve</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getIdCreneau</span><span class="s2">())) {</span>
+                <span class="s0">throw new </span><span class="s1">ReservationException</span><span class="s2">(</span>
+                        <span class="s4">&quot;Delai de paiement depasse : la reservation a expire. Recommencez votre reservation.&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+            <span class="s1">String code </span><span class="s2">= </span><span class="s1">genererCodeUnique</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">);</span>
+            <span class="s0">if </span><span class="s2">(!</span><span class="s1">reservationDAO</span><span class="s2">.</span><span class="s1">confirmer</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getId</span><span class="s2">(), </span><span class="s1">code</span><span class="s2">)) {</span>
+                <span class="s0">throw new </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s4">&quot;Cette reservation ne peut plus etre confirmee.&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+
+            <span class="s1">Creneau creneau </span><span class="s2">= </span><span class="s1">chargerCreneau</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getIdCreneau</span><span class="s2">());</span>
+            <span class="s1">Terrain terrain </span><span class="s2">= </span><span class="s1">terrainDAO</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">creneau</span><span class="s2">.</span><span class="s1">getIdTerrain</span><span class="s2">()).</span><span class="s1">orElseThrow</span><span class="s2">();</span>
+            <span class="s1">notificationDAO</span><span class="s2">.</span><span class="s1">insert</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getIdClient</span><span class="s2">(),</span>
+                    <span class="s4">&quot;Reservation &quot; </span><span class="s2">+ </span><span class="s1">code </span><span class="s2">+ </span><span class="s4">&quot; confirmee : &quot; </span><span class="s2">+ </span><span class="s1">terrain</span><span class="s2">.</span><span class="s1">getNom</span><span class="s2">() + </span><span class="s4">&quot;, &quot;</span>
+                            <span class="s2">+ </span><span class="s1">LocalDateTime</span><span class="s2">.</span><span class="s1">of</span><span class="s2">(</span><span class="s1">creneau</span><span class="s2">.</span><span class="s1">getDateCreneau</span><span class="s2">(), </span><span class="s1">creneau</span><span class="s2">.</span><span class="s1">getHeureDebut</span><span class="s2">())</span>
+                            <span class="s2">.</span><span class="s1">format</span><span class="s2">(</span><span class="s1">FORMAT_NOTIF</span><span class="s2">) + </span><span class="s4">&quot;.&quot;</span><span class="s2">);</span>
+
+            <span class="s1">Reservation confirmee </span><span class="s2">= </span><span class="s1">reservationDAO</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getId</span><span class="s2">()).</span><span class="s1">orElseThrow</span><span class="s2">();</span>
+            <span class="s0">return new </span><span class="s1">ResultatPaiement</span><span class="s2">(</span><span class="s0">true</span><span class="s2">, </span><span class="s1">confirmee</span><span class="s2">, </span><span class="s4">&quot;Reservation confirmee.&quot;</span><span class="s2">);</span>
+        <span class="s2">});</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/**</span>
+     <span class="s3">* Le client renonce avant de payer : la reservation EN_ATTENTE expire et le creneau</span>
+     <span class="s3">* est libere tout de suite. Sans effet si la reservation n'est plus EN_ATTENTE.</span>
+     <span class="s3">*/</span>
+    <span class="s0">public void </span><span class="s1">abandonner</span><span class="s2">(</span><span class="s0">int </span><span class="s1">idReservation</span><span class="s2">) {</span>
+        <span class="s1">transaction</span><span class="s2">(</span><span class="s1">conn -&gt; </span><span class="s2">{</span>
+            <span class="s1">Reservation r </span><span class="s2">= </span><span class="s1">reservationDAO</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">idReservation</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s0">new </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s4">&quot;Reservation introuvable.&quot;</span><span class="s2">));</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">r</span><span class="s2">.</span><span class="s1">getStatut</span><span class="s2">() == </span><span class="s1">StatutReservation</span><span class="s2">.</span><span class="s1">EN_ATTENTE</span><span class="s2">) {</span>
+                <span class="s1">reservationDAO</span><span class="s2">.</span><span class="s1">expirerPourCreneau</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getIdCreneau</span><span class="s2">());</span>
+                <span class="s1">creneauDAO</span><span class="s2">.</span><span class="s1">liberer</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getIdCreneau</span><span class="s2">());</span>
+            <span class="s2">}</span>
+            <span class="s0">return null</span><span class="s2">;</span>
+        <span class="s2">});</span>
+    <span class="s2">}</span>
+
+    <span class="s6">// =====================================================================</span>
+    <span class="s6">//  Methodes internes</span>
+    <span class="s6">// =====================================================================</span>
+
+    <span class="s3">/** Une option avec la quantite choisie. */</span>
+    <span class="s0">private </span><span class="s1">record LigneOption</span><span class="s2">(</span><span class="s1">OptionPayante option</span><span class="s2">, </span><span class="s0">int </span><span class="s1">quantite</span><span class="s2">) { }</span>
+
+    <span class="s3">/** Charge les options depuis la base (prix a jour) et regroupe les doublons. */</span>
+    <span class="s0">private </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">LigneOption</span><span class="s2">&gt; </span><span class="s1">chargerOptions</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">ChoixOption</span><span class="s2">&gt; </span><span class="s1">choix</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">Map</span><span class="s2">&lt;</span><span class="s1">Integer</span><span class="s2">, </span><span class="s1">Integer</span><span class="s2">&gt; </span><span class="s1">quantites </span><span class="s2">= </span><span class="s0">new </span><span class="s1">LinkedHashMap</span><span class="s2">&lt;&gt;();</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">choix </span><span class="s2">!= </span><span class="s0">null</span><span class="s2">) {</span>
+            <span class="s0">for </span><span class="s2">(</span><span class="s1">ChoixOption c </span><span class="s2">: </span><span class="s1">choix</span><span class="s2">) {</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">c</span><span class="s2">.</span><span class="s1">quantite</span><span class="s2">() &lt;= </span><span class="s7">0</span><span class="s2">) {</span>
+                    <span class="s0">throw new </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s4">&quot;La quantite d'une option doit etre positive.&quot;</span><span class="s2">);</span>
+                <span class="s2">}</span>
+                <span class="s1">quantites</span><span class="s2">.</span><span class="s1">merge</span><span class="s2">(</span><span class="s1">c</span><span class="s2">.</span><span class="s1">idOption</span><span class="s2">(), </span><span class="s1">c</span><span class="s2">.</span><span class="s1">quantite</span><span class="s2">(), </span><span class="s1">Integer::sum</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">LigneOption</span><span class="s2">&gt; </span><span class="s1">lignes </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s1">Map</span><span class="s2">.</span><span class="s1">Entry</span><span class="s2">&lt;</span><span class="s1">Integer</span><span class="s2">, </span><span class="s1">Integer</span><span class="s2">&gt; </span><span class="s1">e </span><span class="s2">: </span><span class="s1">quantites</span><span class="s2">.</span><span class="s1">entrySet</span><span class="s2">()) {</span>
+            <span class="s1">OptionPayante option </span><span class="s2">= </span><span class="s1">optionDAO</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">e</span><span class="s2">.</span><span class="s1">getKey</span><span class="s2">())</span>
+                    <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s0">new </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s4">&quot;Option introuvable.&quot;</span><span class="s2">));</span>
+            <span class="s1">lignes</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">LigneOption</span><span class="s2">(</span><span class="s1">option</span><span class="s2">, </span><span class="s1">e</span><span class="s2">.</span><span class="s1">getValue</span><span class="s2">()));</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">lignes</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** RG-09 : tarif selon terrain, type de jour, tranche horaire, plus les options. */</span>
+    <span class="s0">private </span><span class="s1">BigDecimal prixTotal</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">Creneau creneau</span><span class="s2">, </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">LigneOption</span><span class="s2">&gt; </span><span class="s1">lignes</span><span class="s2">)</span>
+            <span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">TypeJour typeJour </span><span class="s2">= </span><span class="s1">typeJour</span><span class="s2">(</span><span class="s1">creneau</span><span class="s2">.</span><span class="s1">getDateCreneau</span><span class="s2">());</span>
+        <span class="s0">int </span><span class="s1">heureSoir </span><span class="s2">= </span><span class="s1">parametre</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s4">&quot;HEURE_DEBUT_SOIR&quot;</span><span class="s2">, </span><span class="s7">18</span><span class="s2">);</span>
+        <span class="s1">Tranche tranche </span><span class="s2">= </span><span class="s1">creneau</span><span class="s2">.</span><span class="s1">getHeureDebut</span><span class="s2">().</span><span class="s1">isBefore</span><span class="s2">(</span><span class="s1">LocalTime</span><span class="s2">.</span><span class="s1">of</span><span class="s2">(</span><span class="s1">heureSoir</span><span class="s2">, </span><span class="s7">0</span><span class="s2">))</span>
+                <span class="s2">? </span><span class="s1">Tranche</span><span class="s2">.</span><span class="s1">JOUR </span><span class="s2">: </span><span class="s1">Tranche</span><span class="s2">.</span><span class="s1">SOIR</span><span class="s2">;</span>
+
+        <span class="s1">Tarif tarif </span><span class="s2">= </span><span class="s1">tarifDAO</span><span class="s2">.</span><span class="s1">find</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">creneau</span><span class="s2">.</span><span class="s1">getIdTerrain</span><span class="s2">(), </span><span class="s1">typeJour</span><span class="s2">, </span><span class="s1">tranche</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s0">new </span><span class="s1">ReservationException</span><span class="s2">(</span>
+                        <span class="s4">&quot;Aucun tarif n'est defini pour ce terrain (&quot; </span><span class="s2">+ </span><span class="s1">typeJour </span><span class="s2">+ </span><span class="s4">&quot;, &quot; </span><span class="s2">+ </span><span class="s1">tranche </span><span class="s2">+ </span><span class="s4">&quot;).&quot;</span><span class="s2">));</span>
+
+        <span class="s1">BigDecimal total </span><span class="s2">= </span><span class="s1">tarif</span><span class="s2">.</span><span class="s1">getPrix</span><span class="s2">();</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s1">LigneOption l </span><span class="s2">: </span><span class="s1">lignes</span><span class="s2">) {</span>
+            <span class="s1">total </span><span class="s2">= </span><span class="s1">total</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">l</span><span class="s2">.</span><span class="s1">option</span><span class="s2">().</span><span class="s1">getPrix</span><span class="s2">().</span><span class="s1">multiply</span><span class="s2">(</span><span class="s1">BigDecimal</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">l</span><span class="s2">.</span><span class="s1">quantite</span><span class="s2">())));</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">total</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private </span><span class="s1">TypeJour typeJour</span><span class="s2">(</span><span class="s1">LocalDate date</span><span class="s2">) {</span>
+        <span class="s1">DayOfWeek jour </span><span class="s2">= </span><span class="s1">date</span><span class="s2">.</span><span class="s1">getDayOfWeek</span><span class="s2">();</span>
+        <span class="s0">return </span><span class="s2">(</span><span class="s1">jour </span><span class="s2">== </span><span class="s1">DayOfWeek</span><span class="s2">.</span><span class="s1">SATURDAY </span><span class="s2">|| </span><span class="s1">jour </span><span class="s2">== </span><span class="s1">DayOfWeek</span><span class="s2">.</span><span class="s1">SUNDAY</span><span class="s2">)</span>
+                <span class="s2">? </span><span class="s1">TypeJour</span><span class="s2">.</span><span class="s1">WEEKEND </span><span class="s2">: </span><span class="s1">TypeJour</span><span class="s2">.</span><span class="s1">SEMAINE</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** RG-03 : delai minimum et maximum avant le debut du creneau. */</span>
+    <span class="s0">private void </span><span class="s1">verifierDelai</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">Creneau creneau</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s0">int </span><span class="s1">minHeures </span><span class="s2">= </span><span class="s1">parametre</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s4">&quot;RESERVATION_MIN_HEURES&quot;</span><span class="s2">, </span><span class="s7">2</span><span class="s2">);</span>
+        <span class="s0">int </span><span class="s1">maxJours </span><span class="s2">= </span><span class="s1">parametre</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s4">&quot;RESERVATION_MAX_JOURS&quot;</span><span class="s2">, </span><span class="s7">30</span><span class="s2">);</span>
+        <span class="s1">LocalDateTime debut </span><span class="s2">= </span><span class="s1">LocalDateTime</span><span class="s2">.</span><span class="s1">of</span><span class="s2">(</span><span class="s1">creneau</span><span class="s2">.</span><span class="s1">getDateCreneau</span><span class="s2">(), </span><span class="s1">creneau</span><span class="s2">.</span><span class="s1">getHeureDebut</span><span class="s2">());</span>
+        <span class="s1">LocalDateTime maintenant </span><span class="s2">= </span><span class="s1">LocalDateTime</span><span class="s2">.</span><span class="s1">now</span><span class="s2">(</span><span class="s1">clock</span><span class="s2">);</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">debut</span><span class="s2">.</span><span class="s1">isBefore</span><span class="s2">(</span><span class="s1">maintenant</span><span class="s2">.</span><span class="s1">plusHours</span><span class="s2">(</span><span class="s1">minHeures</span><span class="s2">))) {</span>
+            <span class="s0">throw new </span><span class="s1">ReservationException</span><span class="s2">(</span>
+                    <span class="s4">&quot;Reservation impossible : au plus tard &quot; </span><span class="s2">+ </span><span class="s1">minHeures </span><span class="s2">+ </span><span class="s4">&quot; h avant le debut du creneau.&quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">debut</span><span class="s2">.</span><span class="s1">isAfter</span><span class="s2">(</span><span class="s1">maintenant</span><span class="s2">.</span><span class="s1">plusDays</span><span class="s2">(</span><span class="s1">maxJours</span><span class="s2">))) {</span>
+            <span class="s0">throw new </span><span class="s1">ReservationException</span><span class="s2">(</span>
+                    <span class="s4">&quot;Reservation possible jusqu'a &quot; </span><span class="s2">+ </span><span class="s1">maxJours </span><span class="s2">+ </span><span class="s4">&quot; jours a l'avance.&quot;</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private </span><span class="s1">Creneau chargerCreneau</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idCreneau</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s0">return </span><span class="s1">creneauDAO</span><span class="s2">.</span><span class="s1">findById</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">idCreneau</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">orElseThrow</span><span class="s2">(() </span><span class="s1">-&gt; </span><span class="s0">new </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s4">&quot;Creneau introuvable.&quot;</span><span class="s2">));</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Lit un parametre entier dans la table parametre (valeur par defaut si absent). */</span>
+    <span class="s0">private int </span><span class="s1">parametre</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">String cle</span><span class="s2">, </span><span class="s0">int </span><span class="s1">parDefaut</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s0">return </span><span class="s1">parametreDAO</span><span class="s2">.</span><span class="s1">getValeur</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">cle</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">map</span><span class="s2">(</span><span class="s1">v -&gt; Integer</span><span class="s2">.</span><span class="s1">parseInt</span><span class="s2">(</span><span class="s1">v</span><span class="s2">.</span><span class="s1">trim</span><span class="s2">()))</span>
+                <span class="s2">.</span><span class="s1">orElse</span><span class="s2">(</span><span class="s1">parDefaut</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Code de reservation : lettre R + 7 caracteres majuscules/chiffres, unique (6.3 du dossier). */</span>
+    <span class="s0">private </span><span class="s1">String genererCodeUnique</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">essai </span><span class="s2">= </span><span class="s7">0</span><span class="s2">; </span><span class="s1">essai </span><span class="s2">&lt; </span><span class="s7">20</span><span class="s2">; </span><span class="s1">essai</span><span class="s2">++) {</span>
+            <span class="s1">StringBuilder sb </span><span class="s2">= </span><span class="s0">new </span><span class="s1">StringBuilder</span><span class="s2">(</span><span class="s4">&quot;R&quot;</span><span class="s2">);</span>
+            <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s7">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s7">7</span><span class="s2">; </span><span class="s1">i</span><span class="s2">++) {</span>
+                <span class="s1">sb</span><span class="s2">.</span><span class="s1">append</span><span class="s2">(</span><span class="s1">ALPHABET</span><span class="s2">.</span><span class="s1">charAt</span><span class="s2">(</span><span class="s1">hasard</span><span class="s2">.</span><span class="s1">nextInt</span><span class="s2">(</span><span class="s1">ALPHABET</span><span class="s2">.</span><span class="s1">length</span><span class="s2">())));</span>
+            <span class="s2">}</span>
+            <span class="s1">String code </span><span class="s2">= </span><span class="s1">sb</span><span class="s2">.</span><span class="s1">toString</span><span class="s2">();</span>
+            <span class="s0">if </span><span class="s2">(!</span><span class="s1">reservationDAO</span><span class="s2">.</span><span class="s1">codeExiste</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">code</span><span class="s2">)) {</span>
+                <span class="s0">return </span><span class="s1">code</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">throw new </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s4">&quot;Impossible de generer un code de reservation unique.&quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s6">// ---------- gestion de la transaction ----------</span>
+
+    <span class="s1">@FunctionalInterface</span>
+    <span class="s0">private interface </span><span class="s1">Travail</span><span class="s2">&lt;</span><span class="s1">T</span><span class="s2">&gt; {</span>
+        <span class="s1">T executer</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Execute le travail dans une transaction : commit si tout va bien, rollback sinon. */</span>
+    <span class="s0">private </span><span class="s2">&lt;</span><span class="s1">T</span><span class="s2">&gt; </span><span class="s1">T transaction</span><span class="s2">(</span><span class="s1">Travail</span><span class="s2">&lt;</span><span class="s1">T</span><span class="s2">&gt; </span><span class="s1">travail</span><span class="s2">) {</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">Connection conn </span><span class="s2">= </span><span class="s1">DatabaseConnection</span><span class="s2">.</span><span class="s1">getConnection</span><span class="s2">()) {</span>
+            <span class="s1">conn</span><span class="s2">.</span><span class="s1">setAutoCommit</span><span class="s2">(</span><span class="s0">false</span><span class="s2">);</span>
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s1">T resultat </span><span class="s2">= </span><span class="s1">travail</span><span class="s2">.</span><span class="s1">executer</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">);</span>
+                <span class="s1">conn</span><span class="s2">.</span><span class="s1">commit</span><span class="s2">();</span>
+                <span class="s0">return </span><span class="s1">resultat</span><span class="s2">;</span>
+            <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">SQLException </span><span class="s2">| </span><span class="s1">RuntimeException e</span><span class="s2">) {</span>
+                <span class="s1">conn</span><span class="s2">.</span><span class="s1">rollback</span><span class="s2">();</span>
+                <span class="s0">throw </span><span class="s1">e</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">SQLException e</span><span class="s2">) {</span>
+            <span class="s0">throw new </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s4">&quot;Erreur technique d'acces a la base de donnees.&quot;</span><span class="s2">, </span><span class="s1">e</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

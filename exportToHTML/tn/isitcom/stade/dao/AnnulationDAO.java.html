@@ -1,0 +1,99 @@
+<html>
+<head>
+<title>AnnulationDAO.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #5f826b; font-style: italic;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+AnnulationDAO.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Annulation</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Connection</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">PreparedStatement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">ResultSet</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">SQLException</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Statement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Optional</span><span class="s2">;</span>
+
+<span class="s3">/** Acces a la table annulation (au plus une annulation par reservation). */</span>
+<span class="s0">public class </span><span class="s1">AnnulationDAO </span><span class="s2">{</span>
+
+    <span class="s0">private static final </span><span class="s1">String COLONNES </span><span class="s2">=</span>
+            <span class="s4">&quot;a.id, a.id_reservation, a.date_annulation, a.motif, a.par_stade, a.montant_rembourse&quot;</span><span class="s2">;</span>
+
+    <span class="s0">public int </span><span class="s1">insert</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">Annulation a</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;INSERT INTO annulation (id_reservation, motif, par_stade, montant_rembourse) &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;VALUES (?, ?, ?, ?)&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">, </span><span class="s1">Statement</span><span class="s2">.</span><span class="s1">RETURN_GENERATED_KEYS</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">a</span><span class="s2">.</span><span class="s1">getIdReservation</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">2</span><span class="s2">, </span><span class="s1">a</span><span class="s2">.</span><span class="s1">getMotif</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setBoolean</span><span class="s2">(</span><span class="s5">3</span><span class="s2">, </span><span class="s1">a</span><span class="s2">.</span><span class="s1">isParStade</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setBigDecimal</span><span class="s2">(</span><span class="s5">4</span><span class="s2">, </span><span class="s1">a</span><span class="s2">.</span><span class="s1">getMontantRembourse</span><span class="s2">());</span>
+            <span class="s0">return </span><span class="s1">JdbcUtil</span><span class="s2">.</span><span class="s1">insererEtRecupererCle</span><span class="s2">(</span><span class="s1">ps</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">Optional</span><span class="s2">&lt;</span><span class="s1">Annulation</span><span class="s2">&gt; </span><span class="s1">findByReservation</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idReservation</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM annulation a WHERE a.id_reservation = ?&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">idReservation</span><span class="s2">);</span>
+            <span class="s0">try </span><span class="s2">(</span><span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+                <span class="s0">return </span><span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">() ? </span><span class="s1">Optional</span><span class="s2">.</span><span class="s1">of</span><span class="s2">(</span><span class="s1">mapper</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">)) : </span><span class="s1">Optional</span><span class="s2">.</span><span class="s1">empty</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Historique des annulations d'un client (BF-17). */</span>
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Annulation</span><span class="s2">&gt; </span><span class="s1">findByClient</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idClient</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Annulation</span><span class="s2">&gt; </span><span class="s1">liste </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM annulation a &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;JOIN reservation r ON r.id = a.id_reservation &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;WHERE r.id_client = ? ORDER BY a.date_annulation DESC&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">idClient</span><span class="s2">);</span>
+            <span class="s0">try </span><span class="s2">(</span><span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+                <span class="s0">while </span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">()) {</span>
+                    <span class="s1">liste</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">mapper</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">));</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">liste</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Nombre total d'annulations (statistiques de l'administrateur, BF-27). */</span>
+    <span class="s0">public int </span><span class="s1">compterTout</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s4">&quot;SELECT COUNT(*) FROM annulation&quot;</span><span class="s2">);</span>
+             <span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+            <span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">();</span>
+            <span class="s0">return </span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private </span><span class="s1">Annulation mapper</span><span class="s2">(</span><span class="s1">ResultSet rs</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">Annulation a </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Annulation</span><span class="s2">();</span>
+        <span class="s1">a</span><span class="s2">.</span><span class="s1">setId</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s4">&quot;id&quot;</span><span class="s2">));</span>
+        <span class="s1">a</span><span class="s2">.</span><span class="s1">setIdReservation</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s4">&quot;id_reservation&quot;</span><span class="s2">));</span>
+        <span class="s1">a</span><span class="s2">.</span><span class="s1">setDateAnnulation</span><span class="s2">(</span><span class="s1">JdbcUtil</span><span class="s2">.</span><span class="s1">dateTime</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">, </span><span class="s4">&quot;date_annulation&quot;</span><span class="s2">));</span>
+        <span class="s1">a</span><span class="s2">.</span><span class="s1">setMotif</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getString</span><span class="s2">(</span><span class="s4">&quot;motif&quot;</span><span class="s2">));</span>
+        <span class="s1">a</span><span class="s2">.</span><span class="s1">setParStade</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getBoolean</span><span class="s2">(</span><span class="s4">&quot;par_stade&quot;</span><span class="s2">));</span>
+        <span class="s1">a</span><span class="s2">.</span><span class="s1">setMontantRembourse</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getBigDecimal</span><span class="s2">(</span><span class="s4">&quot;montant_rembourse&quot;</span><span class="s2">));</span>
+        <span class="s0">return </span><span class="s1">a</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

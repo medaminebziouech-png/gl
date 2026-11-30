@@ -1,0 +1,137 @@
+<html>
+<head>
+<title>UtilisateurDAO.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #5f826b; font-style: italic;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+UtilisateurDAO.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Role</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Utilisateur</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Connection</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">PreparedStatement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">ResultSet</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">SQLException</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Statement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Optional</span><span class="s2">;</span>
+
+<span class="s3">/** Acces a la table utilisateur. Aucune regle de gestion ici. */</span>
+<span class="s0">public class </span><span class="s1">UtilisateurDAO </span><span class="s2">{</span>
+
+    <span class="s0">private static final </span><span class="s1">String COLONNES </span><span class="s2">=</span>
+            <span class="s4">&quot;id, nom, prenom, email, mot_de_passe_hash, telephone, role, actif, date_creation&quot;</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">Optional</span><span class="s2">&lt;</span><span class="s1">Utilisateur</span><span class="s2">&gt; </span><span class="s1">findById</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">id</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s0">return </span><span class="s1">un</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM utilisateur WHERE id = ?&quot;</span><span class="s2">, </span><span class="s1">id</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">Optional</span><span class="s2">&lt;</span><span class="s1">Utilisateur</span><span class="s2">&gt; </span><span class="s1">findByEmail</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">String email</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM utilisateur WHERE email = ?&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">email</span><span class="s2">);</span>
+            <span class="s0">try </span><span class="s2">(</span><span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+                <span class="s0">return </span><span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">() ? </span><span class="s1">Optional</span><span class="s2">.</span><span class="s1">of</span><span class="s2">(</span><span class="s1">mapper</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">)) : </span><span class="s1">Optional</span><span class="s2">.</span><span class="s1">empty</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Utilisateur</span><span class="s2">&gt; </span><span class="s1">findAll</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Utilisateur</span><span class="s2">&gt; </span><span class="s1">liste </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM utilisateur ORDER BY nom, prenom&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">);</span>
+             <span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+            <span class="s0">while </span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">()) {</span>
+                <span class="s1">liste</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">mapper</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">));</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">liste</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Cree un compte et renvoie son id. */</span>
+    <span class="s0">public int </span><span class="s1">insert</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">Utilisateur u</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;INSERT INTO utilisateur (nom, prenom, email, mot_de_passe_hash, telephone, role) &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;VALUES (?, ?, ?, ?, ?, ?)&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">, </span><span class="s1">Statement</span><span class="s2">.</span><span class="s1">RETURN_GENERATED_KEYS</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">u</span><span class="s2">.</span><span class="s1">getNom</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">2</span><span class="s2">, </span><span class="s1">u</span><span class="s2">.</span><span class="s1">getPrenom</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">3</span><span class="s2">, </span><span class="s1">u</span><span class="s2">.</span><span class="s1">getEmail</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">4</span><span class="s2">, </span><span class="s1">u</span><span class="s2">.</span><span class="s1">getMotDePasseHash</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">5</span><span class="s2">, </span><span class="s1">u</span><span class="s2">.</span><span class="s1">getTelephone</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">6</span><span class="s2">, </span><span class="s1">u</span><span class="s2">.</span><span class="s1">getRole</span><span class="s2">().</span><span class="s1">name</span><span class="s2">());</span>
+            <span class="s0">return </span><span class="s1">JdbcUtil</span><span class="s2">.</span><span class="s1">insererEtRecupererCle</span><span class="s2">(</span><span class="s1">ps</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Modifie nom, prenom et telephone (BF-03). */</span>
+    <span class="s0">public boolean </span><span class="s1">updateProfil</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">id</span><span class="s2">, </span><span class="s1">String nom</span><span class="s2">, </span><span class="s1">String prenom</span><span class="s2">, </span><span class="s1">String telephone</span><span class="s2">)</span>
+            <span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE utilisateur SET nom = ?, prenom = ?, telephone = ? WHERE id = ?&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">nom</span><span class="s2">);</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">2</span><span class="s2">, </span><span class="s1">prenom</span><span class="s2">);</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">3</span><span class="s2">, </span><span class="s1">telephone</span><span class="s2">);</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">4</span><span class="s2">, </span><span class="s1">id</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeUpdate</span><span class="s2">() == </span><span class="s5">1</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public boolean </span><span class="s1">updateMotDePasse</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">id</span><span class="s2">, </span><span class="s1">String nouveauHash</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE utilisateur SET mot_de_passe_hash = ? WHERE id = ?&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">nouveauHash</span><span class="s2">);</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">2</span><span class="s2">, </span><span class="s1">id</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeUpdate</span><span class="s2">() == </span><span class="s5">1</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Bloque (false) ou debloque (true) un compte (BF-26, RG-11). */</span>
+    <span class="s0">public boolean </span><span class="s1">updateActif</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">id</span><span class="s2">, </span><span class="s0">boolean </span><span class="s1">actif</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE utilisateur SET actif = ? WHERE id = ?&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setBoolean</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">actif</span><span class="s2">);</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">2</span><span class="s2">, </span><span class="s1">id</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeUpdate</span><span class="s2">() == </span><span class="s5">1</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private </span><span class="s1">Optional</span><span class="s2">&lt;</span><span class="s1">Utilisateur</span><span class="s2">&gt; </span><span class="s1">un</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">String sql</span><span class="s2">, </span><span class="s0">int </span><span class="s1">id</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">id</span><span class="s2">);</span>
+            <span class="s0">try </span><span class="s2">(</span><span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+                <span class="s0">return </span><span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">() ? </span><span class="s1">Optional</span><span class="s2">.</span><span class="s1">of</span><span class="s2">(</span><span class="s1">mapper</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">)) : </span><span class="s1">Optional</span><span class="s2">.</span><span class="s1">empty</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private </span><span class="s1">Utilisateur mapper</span><span class="s2">(</span><span class="s1">ResultSet rs</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">Utilisateur u </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Utilisateur</span><span class="s2">();</span>
+        <span class="s1">u</span><span class="s2">.</span><span class="s1">setId</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s4">&quot;id&quot;</span><span class="s2">));</span>
+        <span class="s1">u</span><span class="s2">.</span><span class="s1">setNom</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getString</span><span class="s2">(</span><span class="s4">&quot;nom&quot;</span><span class="s2">));</span>
+        <span class="s1">u</span><span class="s2">.</span><span class="s1">setPrenom</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getString</span><span class="s2">(</span><span class="s4">&quot;prenom&quot;</span><span class="s2">));</span>
+        <span class="s1">u</span><span class="s2">.</span><span class="s1">setEmail</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getString</span><span class="s2">(</span><span class="s4">&quot;email&quot;</span><span class="s2">));</span>
+        <span class="s1">u</span><span class="s2">.</span><span class="s1">setMotDePasseHash</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getString</span><span class="s2">(</span><span class="s4">&quot;mot_de_passe_hash&quot;</span><span class="s2">));</span>
+        <span class="s1">u</span><span class="s2">.</span><span class="s1">setTelephone</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getString</span><span class="s2">(</span><span class="s4">&quot;telephone&quot;</span><span class="s2">));</span>
+        <span class="s1">u</span><span class="s2">.</span><span class="s1">setRole</span><span class="s2">(</span><span class="s1">Role</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getString</span><span class="s2">(</span><span class="s4">&quot;role&quot;</span><span class="s2">)));</span>
+        <span class="s1">u</span><span class="s2">.</span><span class="s1">setActif</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getBoolean</span><span class="s2">(</span><span class="s4">&quot;actif&quot;</span><span class="s2">));</span>
+        <span class="s1">u</span><span class="s2">.</span><span class="s1">setDateCreation</span><span class="s2">(</span><span class="s1">JdbcUtil</span><span class="s2">.</span><span class="s1">dateTime</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">, </span><span class="s4">&quot;date_creation&quot;</span><span class="s2">));</span>
+        <span class="s0">return </span><span class="s1">u</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

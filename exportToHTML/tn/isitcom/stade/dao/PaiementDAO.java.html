@@ -1,0 +1,99 @@
+<html>
+<head>
+<title>PaiementDAO.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #5f826b; font-style: italic;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+PaiementDAO.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">ModePaiement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Paiement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">StatutPaiement</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Connection</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">PreparedStatement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">ResultSet</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">SQLException</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Statement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+
+<span class="s3">/** Acces a la table paiement. */</span>
+<span class="s0">public class </span><span class="s1">PaiementDAO </span><span class="s2">{</span>
+
+    <span class="s0">private static final </span><span class="s1">String COLONNES </span><span class="s2">=</span>
+            <span class="s4">&quot;id, id_reservation, montant, mode, statut, date_paiement&quot;</span><span class="s2">;</span>
+
+    <span class="s0">public int </span><span class="s1">insert</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">Paiement p</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;INSERT INTO paiement (id_reservation, montant, mode, statut) VALUES (?, ?, ?, ?)&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">, </span><span class="s1">Statement</span><span class="s2">.</span><span class="s1">RETURN_GENERATED_KEYS</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">p</span><span class="s2">.</span><span class="s1">getIdReservation</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setBigDecimal</span><span class="s2">(</span><span class="s5">2</span><span class="s2">, </span><span class="s1">p</span><span class="s2">.</span><span class="s1">getMontant</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">3</span><span class="s2">, </span><span class="s1">p</span><span class="s2">.</span><span class="s1">getMode</span><span class="s2">().</span><span class="s1">name</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">4</span><span class="s2">, </span><span class="s1">p</span><span class="s2">.</span><span class="s1">getStatut</span><span class="s2">().</span><span class="s1">name</span><span class="s2">());</span>
+            <span class="s0">return </span><span class="s1">JdbcUtil</span><span class="s2">.</span><span class="s1">insererEtRecupererCle</span><span class="s2">(</span><span class="s1">ps</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Paiement</span><span class="s2">&gt; </span><span class="s1">findByReservation</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idReservation</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Paiement</span><span class="s2">&gt; </span><span class="s1">liste </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM paiement WHERE id_reservation = ? ORDER BY date_paiement&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">idReservation</span><span class="s2">);</span>
+            <span class="s0">try </span><span class="s2">(</span><span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+                <span class="s0">while </span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">()) {</span>
+                    <span class="s1">liste</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">mapper</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">));</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">liste</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Suivi des paiements et remboursements (BF-19). */</span>
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Paiement</span><span class="s2">&gt; </span><span class="s1">findAll</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Paiement</span><span class="s2">&gt; </span><span class="s1">liste </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM paiement ORDER BY date_paiement DESC&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">);</span>
+             <span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+            <span class="s0">while </span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">()) {</span>
+                <span class="s1">liste</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">mapper</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">));</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">liste</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Passe a REMBOURSE le paiement REUSSI d'une reservation annulee. */</span>
+    <span class="s0">public int </span><span class="s1">marquerRembourse</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idReservation</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE paiement SET statut = 'REMBOURSE' WHERE id_reservation = ? AND statut = 'REUSSI'&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">idReservation</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeUpdate</span><span class="s2">();</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private </span><span class="s1">Paiement mapper</span><span class="s2">(</span><span class="s1">ResultSet rs</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">Paiement p </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Paiement</span><span class="s2">();</span>
+        <span class="s1">p</span><span class="s2">.</span><span class="s1">setId</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s4">&quot;id&quot;</span><span class="s2">));</span>
+        <span class="s1">p</span><span class="s2">.</span><span class="s1">setIdReservation</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s4">&quot;id_reservation&quot;</span><span class="s2">));</span>
+        <span class="s1">p</span><span class="s2">.</span><span class="s1">setMontant</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getBigDecimal</span><span class="s2">(</span><span class="s4">&quot;montant&quot;</span><span class="s2">));</span>
+        <span class="s1">p</span><span class="s2">.</span><span class="s1">setMode</span><span class="s2">(</span><span class="s1">ModePaiement</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getString</span><span class="s2">(</span><span class="s4">&quot;mode&quot;</span><span class="s2">)));</span>
+        <span class="s1">p</span><span class="s2">.</span><span class="s1">setStatut</span><span class="s2">(</span><span class="s1">StatutPaiement</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getString</span><span class="s2">(</span><span class="s4">&quot;statut&quot;</span><span class="s2">)));</span>
+        <span class="s1">p</span><span class="s2">.</span><span class="s1">setDatePaiement</span><span class="s2">(</span><span class="s1">JdbcUtil</span><span class="s2">.</span><span class="s1">dateTime</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">, </span><span class="s4">&quot;date_paiement&quot;</span><span class="s2">));</span>
+        <span class="s0">return </span><span class="s1">p</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

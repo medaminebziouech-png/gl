@@ -1,0 +1,35 @@
+<html>
+<head>
+<title>ReservationException.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #5f826b; font-style: italic;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ReservationException.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">service</span><span class="s2">;</span>
+
+<span class="s3">/**</span>
+ <span class="s3">* Erreur de regle de gestion ou erreur technique remontee par les services.</span>
+ <span class="s3">* Le message est ecrit en francais, pret a etre affiche a l'utilisateur.</span>
+ <span class="s3">*/</span>
+<span class="s0">public class </span><span class="s1">ReservationException </span><span class="s0">extends </span><span class="s1">RuntimeException </span><span class="s2">{</span>
+
+    <span class="s0">public </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s1">String message</span><span class="s2">) {</span>
+        <span class="s0">super</span><span class="s2">(</span><span class="s1">message</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">ReservationException</span><span class="s2">(</span><span class="s1">String message</span><span class="s2">, </span><span class="s1">Throwable cause</span><span class="s2">) {</span>
+        <span class="s0">super</span><span class="s2">(</span><span class="s1">message</span><span class="s2">, </span><span class="s1">cause</span><span class="s2">);</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

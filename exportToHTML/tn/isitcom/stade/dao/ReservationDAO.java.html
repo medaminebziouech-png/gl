@@ -1,0 +1,246 @@
+<html>
+<head>
+<title>ReservationDAO.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #5f826b; font-style: italic;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+.s6 { color: #67a37c; font-style: italic;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ReservationDAO.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Reservation</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">StatutReservation</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Connection</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Date</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">PreparedStatement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">ResultSet</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">SQLException</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Statement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">LocalDate</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Optional</span><span class="s2">;</span>
+
+<span class="s3">/**</span>
+ <span class="s3">* Acces a la table reservation. Aucune regle de gestion ici : les services</span>
+ <span class="s3">* (ReservationService, AnnulationService) decident quand appeler chaque methode.</span>
+ <span class="s3">*/</span>
+<span class="s0">public class </span><span class="s1">ReservationDAO </span><span class="s2">{</span>
+
+    <span class="s0">private static final </span><span class="s1">String COLONNES </span><span class="s2">=</span>
+            <span class="s4">&quot;r.id, r.code, r.id_client, r.id_creneau, r.statut, r.montant_total, &quot;</span>
+                    <span class="s2">+ </span><span class="s4">&quot;r.date_creation, r.arrivee_validee, r.cree_par&quot;</span><span class="s2">;</span>
+
+    <span class="s3">/** Cree une reservation EN_ATTENTE et renvoie son id (le code est genere plus tard). */</span>
+    <span class="s0">public int </span><span class="s1">insert</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">Reservation r</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;INSERT INTO reservation (code, id_client, id_creneau, statut, montant_total, cree_par) &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;VALUES (?, ?, ?, ?, ?, ?)&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">, </span><span class="s1">Statement</span><span class="s2">.</span><span class="s1">RETURN_GENERATED_KEYS</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getCode</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">2</span><span class="s2">, </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getIdClient</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">3</span><span class="s2">, </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getIdCreneau</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">4</span><span class="s2">, </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getStatut</span><span class="s2">().</span><span class="s1">name</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setBigDecimal</span><span class="s2">(</span><span class="s5">5</span><span class="s2">, </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getMontantTotal</span><span class="s2">());</span>
+            <span class="s1">JdbcUtil</span><span class="s2">.</span><span class="s1">setIntOuNull</span><span class="s2">(</span><span class="s1">ps</span><span class="s2">, </span><span class="s5">6</span><span class="s2">, </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getCreePar</span><span class="s2">());</span>
+            <span class="s0">return </span><span class="s1">JdbcUtil</span><span class="s2">.</span><span class="s1">insererEtRecupererCle</span><span class="s2">(</span><span class="s1">ps</span><span class="s2">);</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">Optional</span><span class="s2">&lt;</span><span class="s1">Reservation</span><span class="s2">&gt; </span><span class="s1">findById</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">id</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM reservation r WHERE r.id = ?&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">id</span><span class="s2">);</span>
+            <span class="s0">try </span><span class="s2">(</span><span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+                <span class="s0">return </span><span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">() ? </span><span class="s1">Optional</span><span class="s2">.</span><span class="s1">of</span><span class="s2">(</span><span class="s1">mapper</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">)) : </span><span class="s1">Optional</span><span class="s2">.</span><span class="s1">empty</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">Optional</span><span class="s2">&lt;</span><span class="s1">Reservation</span><span class="s2">&gt; </span><span class="s1">findByCode</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">String code</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM reservation r WHERE r.code = ?&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">code</span><span class="s2">);</span>
+            <span class="s0">try </span><span class="s2">(</span><span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+                <span class="s0">return </span><span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">() ? </span><span class="s1">Optional</span><span class="s2">.</span><span class="s1">of</span><span class="s2">(</span><span class="s1">mapper</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">)) : </span><span class="s1">Optional</span><span class="s2">.</span><span class="s1">empty</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Toutes les reservations d'un client, de la plus recente a la plus ancienne (BF-12). */</span>
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Reservation</span><span class="s2">&gt; </span><span class="s1">findByClient</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idClient</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM reservation r &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;WHERE r.id_client = ? ORDER BY r.date_creation DESC&quot;</span><span class="s2">;</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Reservation</span><span class="s2">&gt; </span><span class="s1">liste </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">idClient</span><span class="s2">);</span>
+            <span class="s0">try </span><span class="s2">(</span><span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+                <span class="s0">while </span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">()) {</span>
+                    <span class="s1">liste</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">mapper</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">));</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">liste</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Reservations dont le creneau tombe a une date donnee (ecran &quot;Accueil du jour&quot;). */</span>
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Reservation</span><span class="s2">&gt; </span><span class="s1">findByDateCreneau</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">LocalDate date</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM reservation r &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;JOIN creneau c ON c.id = r.id_creneau &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;WHERE c.date_creneau = ? AND r.statut = 'CONFIRMEE' ORDER BY c.heure_debut&quot;</span><span class="s2">;</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Reservation</span><span class="s2">&gt; </span><span class="s1">liste </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setDate</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">Date</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">date</span><span class="s2">));</span>
+            <span class="s0">try </span><span class="s2">(</span><span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+                <span class="s0">while </span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">()) {</span>
+                    <span class="s1">liste</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">mapper</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">));</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">liste</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Toutes les reservations (ecran administrateur). */</span>
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Reservation</span><span class="s2">&gt; </span><span class="s1">findAll</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM reservation r ORDER BY r.date_creation DESC&quot;</span><span class="s2">;</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Reservation</span><span class="s2">&gt; </span><span class="s1">liste </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">);</span>
+             <span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+            <span class="s0">while </span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">()) {</span>
+                <span class="s1">liste</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">mapper</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">));</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">liste</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/**</span>
+     <span class="s3">* Nombre de reservations actives d'un client (RG-10) : EN_ATTENTE ou CONFIRMEE</span>
+     <span class="s3">* dont le creneau n'est pas encore termine.</span>
+     <span class="s3">*/</span>
+    <span class="s0">public int </span><span class="s1">compterActives</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idClient</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT COUNT(*) FROM reservation r &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;JOIN creneau c ON c.id = r.id_creneau &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;WHERE r.id_client = ? AND r.statut IN ('EN_ATTENTE', 'CONFIRMEE') &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;AND TIMESTAMP(c.date_creneau, c.heure_fin) &gt; NOW()&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">idClient</span><span class="s2">);</span>
+            <span class="s0">try </span><span class="s2">(</span><span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+                <span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">();</span>
+                <span class="s0">return </span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Vrai si ce code de reservation est deja utilise (le service en genere un autre). */</span>
+    <span class="s0">public boolean </span><span class="s1">codeExiste</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">String code</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT COUNT(*) FROM reservation WHERE code = ?&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">code</span><span class="s2">);</span>
+            <span class="s0">try </span><span class="s2">(</span><span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+                <span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">();</span>
+                <span class="s0">return </span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">) &gt; </span><span class="s5">0</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** EN_ATTENTE -&gt; CONFIRMEE avec son code (apres paiement reussi). */</span>
+    <span class="s0">public boolean </span><span class="s1">confirmer</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">id</span><span class="s2">, </span><span class="s1">String code</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE reservation SET statut = 'CONFIRMEE', code = ? &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;WHERE id = ? AND statut = 'EN_ATTENTE'&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setString</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">code</span><span class="s2">);</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">2</span><span class="s2">, </span><span class="s1">id</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeUpdate</span><span class="s2">() == </span><span class="s5">1</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** CONFIRMEE -&gt; ANNULEE. */</span>
+    <span class="s0">public boolean </span><span class="s1">annuler</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">id</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE reservation SET statut = 'ANNULEE' WHERE id = ? AND statut = 'CONFIRMEE'&quot;</span><span class="s2">;</span>
+        <span class="s0">return </span><span class="s1">mettreAJour</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">sql</span><span class="s2">, </span><span class="s1">id</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Check-in du client a son arrivee (BF-28). */</span>
+    <span class="s0">public boolean </span><span class="s1">validerArrivee</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">id</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE reservation SET arrivee_validee = TRUE WHERE id = ? AND statut = 'CONFIRMEE'&quot;</span><span class="s2">;</span>
+        <span class="s0">return </span><span class="s1">mettreAJour</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">sql</span><span class="s2">, </span><span class="s1">id</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/**</span>
+     <span class="s3">* Passe a EXPIREE les reservations EN_ATTENTE d'un creneau donne.</span>
+     <span class="s3">* A appeler dans la meme transaction APRES un verrouillage reussi : l'ancienne</span>
+     <span class="s3">* reservation EN_ATTENTE (dont le verrou etait expire) liberait deja le creneau</span>
+     <span class="s3">* cote client, mais bloquerait encore la nouvelle reservation (contrainte RG-01).</span>
+     <span class="s3">*</span>
+     <span class="s3">* </span><span class="s6">@return </span><span class="s3">le nombre de reservations expirees</span>
+     <span class="s3">*/</span>
+    <span class="s0">public int </span><span class="s1">expirerPourCreneau</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idCreneau</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE reservation SET statut = 'EXPIREE' &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;WHERE id_creneau = ? AND statut = 'EN_ATTENTE'&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">idCreneau</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeUpdate</span><span class="s2">();</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/**</span>
+     <span class="s3">* Tache periodique (RG-07) : EN_ATTENTE -&gt; EXPIREE quand le verrou de leur creneau</span>
+     <span class="s3">* est depasse. A appeler AVANT CreneauDAO.libererVerrousExpires().</span>
+     <span class="s3">*</span>
+     <span class="s3">* </span><span class="s6">@return </span><span class="s3">le nombre de reservations expirees</span>
+     <span class="s3">*/</span>
+    <span class="s0">public int </span><span class="s1">expirerReservationsPerimees</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE reservation r JOIN creneau c ON c.id = r.id_creneau &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;SET r.statut = 'EXPIREE' &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;WHERE r.statut = 'EN_ATTENTE' AND c.statut = 'VERROUILLE' AND c.verrou_jusqua &lt; NOW()&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s0">return </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeUpdate</span><span class="s2">();</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** CONFIRMEE -&gt; TERMINEE quand l'heure de fin du creneau est depassee. */</span>
+    <span class="s0">public int </span><span class="s1">terminerPassees</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE reservation r JOIN creneau c ON c.id = r.id_creneau &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;SET r.statut = 'TERMINEE' &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;WHERE r.statut = 'CONFIRMEE' AND TIMESTAMP(c.date_creneau, c.heure_fin) &lt; NOW()&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s0">return </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeUpdate</span><span class="s2">();</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private boolean </span><span class="s1">mettreAJour</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">String sql</span><span class="s2">, </span><span class="s0">int </span><span class="s1">id</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">id</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeUpdate</span><span class="s2">() == </span><span class="s5">1</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private </span><span class="s1">Reservation mapper</span><span class="s2">(</span><span class="s1">ResultSet rs</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">Reservation r </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Reservation</span><span class="s2">();</span>
+        <span class="s1">r</span><span class="s2">.</span><span class="s1">setId</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s4">&quot;id&quot;</span><span class="s2">));</span>
+        <span class="s1">r</span><span class="s2">.</span><span class="s1">setCode</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getString</span><span class="s2">(</span><span class="s4">&quot;code&quot;</span><span class="s2">));</span>
+        <span class="s1">r</span><span class="s2">.</span><span class="s1">setIdClient</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s4">&quot;id_client&quot;</span><span class="s2">));</span>
+        <span class="s1">r</span><span class="s2">.</span><span class="s1">setIdCreneau</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s4">&quot;id_creneau&quot;</span><span class="s2">));</span>
+        <span class="s1">r</span><span class="s2">.</span><span class="s1">setStatut</span><span class="s2">(</span><span class="s1">StatutReservation</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getString</span><span class="s2">(</span><span class="s4">&quot;statut&quot;</span><span class="s2">)));</span>
+        <span class="s1">r</span><span class="s2">.</span><span class="s1">setMontantTotal</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getBigDecimal</span><span class="s2">(</span><span class="s4">&quot;montant_total&quot;</span><span class="s2">));</span>
+        <span class="s1">r</span><span class="s2">.</span><span class="s1">setDateCreation</span><span class="s2">(</span><span class="s1">JdbcUtil</span><span class="s2">.</span><span class="s1">dateTime</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">, </span><span class="s4">&quot;date_creation&quot;</span><span class="s2">));</span>
+        <span class="s1">r</span><span class="s2">.</span><span class="s1">setArriveeValidee</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getBoolean</span><span class="s2">(</span><span class="s4">&quot;arrivee_validee&quot;</span><span class="s2">));</span>
+        <span class="s0">int </span><span class="s1">creePar </span><span class="s2">= </span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s4">&quot;cree_par&quot;</span><span class="s2">);</span>
+        <span class="s1">r</span><span class="s2">.</span><span class="s1">setCreePar</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">wasNull</span><span class="s2">() ? </span><span class="s0">null </span><span class="s2">: </span><span class="s1">creePar</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">r</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<html>
+<head>
+<title>DemoLecture.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #5f826b; font-style: italic;}
+.s4 { color: #6aab73;}
+.s5 { color: #7a7e85;}
+.s6 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+DemoLecture.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Reservation</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Tarif</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Tranche</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">TypeJour</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Utilisateur</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">DatabaseConnection</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Passwordutil</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Connection</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Optional</span><span class="s2">;</span>
+
+<span class="s3">/**</span>
+ <span class="s3">* Essai manuel en LECTURE SEULE de la couche DAO (ne modifie rien dans la base).</span>
+ <span class="s3">* Clic droit &gt; Run 'DemoLecture.main()'.</span>
+ <span class="s3">*/</span>
+<span class="s0">public class </span><span class="s1">DemoLecture </span><span class="s2">{</span>
+
+    <span class="s0">public static void </span><span class="s1">main</span><span class="s2">(</span><span class="s1">String</span><span class="s2">[] </span><span class="s1">args</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">Exception </span><span class="s2">{</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">Connection conn </span><span class="s2">= </span><span class="s1">DatabaseConnection</span><span class="s2">.</span><span class="s1">getConnection</span><span class="s2">()) {</span>
+
+            <span class="s1">Optional</span><span class="s2">&lt;</span><span class="s1">Utilisateur</span><span class="s2">&gt; </span><span class="s1">sami </span><span class="s2">= </span><span class="s0">new </span><span class="s1">UtilisateurDAO</span><span class="s2">().</span><span class="s1">findByEmail</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s4">&quot;sami@mail.com&quot;</span><span class="s2">);</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Utilisateur : &quot; </span><span class="s2">+ </span><span class="s1">sami</span><span class="s2">.</span><span class="s1">orElse</span><span class="s2">(</span><span class="s0">null</span><span class="s2">));</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Mot de passe client123 correct ? &quot;</span>
+                    <span class="s2">+ </span><span class="s1">Passwordutil</span><span class="s2">.</span><span class="s1">verifier</span><span class="s2">(</span><span class="s4">&quot;client123&quot;</span><span class="s2">, </span><span class="s1">sami</span><span class="s2">.</span><span class="s1">get</span><span class="s2">().</span><span class="s1">getMotDePasseHash</span><span class="s2">())); </span><span class="s5">// true</span>
+
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Nombre de terrains : &quot; </span><span class="s2">+ </span><span class="s0">new </span><span class="s1">TerrainDAO</span><span class="s2">().</span><span class="s1">findAll</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">).</span><span class="s1">size</span><span class="s2">()); </span><span class="s5">// 3</span>
+
+            <span class="s1">Optional</span><span class="s2">&lt;</span><span class="s1">Tarif</span><span class="s2">&gt; </span><span class="s1">tarif </span><span class="s2">= </span><span class="s0">new </span><span class="s1">TarifDAO</span><span class="s2">().</span><span class="s1">find</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s6">1</span><span class="s2">, </span><span class="s1">TypeJour</span><span class="s2">.</span><span class="s1">WEEKEND</span><span class="s2">, </span><span class="s1">Tranche</span><span class="s2">.</span><span class="s1">SOIR</span><span class="s2">);</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Tarif terrain 1, week-end soir : &quot; </span><span class="s2">+ </span><span class="s1">tarif</span><span class="s2">.</span><span class="s1">get</span><span class="s2">().</span><span class="s1">getPrix</span><span class="s2">());     </span><span class="s5">// 100.00</span>
+
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Parametre DUREE_VERROU_MIN : &quot;</span>
+                    <span class="s2">+ </span><span class="s0">new </span><span class="s1">ParametreDAO</span><span class="s2">().</span><span class="s1">getValeur</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s4">&quot;DUREE_VERROU_MIN&quot;</span><span class="s2">).</span><span class="s1">orElse</span><span class="s2">(</span><span class="s4">&quot;?&quot;</span><span class="s2">));      </span><span class="s5">// 10</span>
+
+            <span class="s1">ReservationDAO resDao </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ReservationDAO</span><span class="s2">();</span>
+            <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Reservation</span><span class="s2">&gt; </span><span class="s1">reservations </span><span class="s2">= </span><span class="s1">resDao</span><span class="s2">.</span><span class="s1">findByClient</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">sami</span><span class="s2">.</span><span class="s1">get</span><span class="s2">().</span><span class="s1">getId</span><span class="s2">());</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Reservations de Sami : &quot; </span><span class="s2">+ </span><span class="s1">reservations</span><span class="s2">.</span><span class="s1">size</span><span class="s2">());                  </span><span class="s5">// 2</span>
+            <span class="s0">for </span><span class="s2">(</span><span class="s1">Reservation r </span><span class="s2">: </span><span class="s1">reservations</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;  &quot; </span><span class="s2">+ </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getCode</span><span class="s2">() + </span><span class="s4">&quot; - &quot; </span><span class="s2">+ </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getStatut</span><span class="s2">() + </span><span class="s4">&quot; - &quot; </span><span class="s2">+ </span><span class="s1">r</span><span class="s2">.</span><span class="s1">getMontantTotal</span><span class="s2">());</span>
+            <span class="s2">}</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Reservations actives de Sami : &quot;</span>
+                    <span class="s2">+ </span><span class="s1">resDao</span><span class="s2">.</span><span class="s1">compterActives</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">sami</span><span class="s2">.</span><span class="s1">get</span><span class="s2">().</span><span class="s1">getId</span><span class="s2">()));                           </span><span class="s5">// 1</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

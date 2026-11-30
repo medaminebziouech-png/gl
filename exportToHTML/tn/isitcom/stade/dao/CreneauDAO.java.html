@@ -1,0 +1,195 @@
+<html>
+<head>
+<title>CreneauDAO.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #5f826b; font-style: italic;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+.s6 { color: #67a37c; font-style: italic;}
+.s7 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+CreneauDAO.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">dao</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">Creneau</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">tn</span><span class="s2">.</span><span class="s1">isitcom</span><span class="s2">.</span><span class="s1">stade</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.</span><span class="s1">StatutCreneau</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Connection</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Date</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">PreparedStatement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">ResultSet</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">SQLException</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Time</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">sql</span><span class="s2">.</span><span class="s1">Timestamp</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">LocalDate</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Optional</span><span class="s2">;</span>
+
+<span class="s3">/**</span>
+ <span class="s3">* Acces a la table creneau (JDBC, requetes preparees uniquement).</span>
+ <span class="s3">* Ce DAO ne contient AUCUNE regle de gestion : les services decident quand</span>
+ <span class="s3">* appeler chaque methode.</span>
+ <span class="s3">*</span>
+ <span class="s3">* Chaque methode recoit la Connection en parametre : c'est le service qui</span>
+ <span class="s3">* ouvre la connexion et gere la transaction (commit / rollback).</span>
+ <span class="s3">*/</span>
+<span class="s0">public class </span><span class="s1">CreneauDAO </span><span class="s2">{</span>
+
+    <span class="s0">private static final </span><span class="s1">String COLONNES </span><span class="s2">=</span>
+            <span class="s4">&quot;id, id_terrain, date_creneau, heure_debut, heure_fin, statut, verrou_jusqua&quot;</span><span class="s2">;</span>
+
+    <span class="s3">/** Tous les creneaux d'un terrain pour une date (grille du calendrier : libre, occupe, bloque). */</span>
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Creneau</span><span class="s2">&gt; </span><span class="s1">findByTerrainEtDate</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idTerrain</span><span class="s2">, </span><span class="s1">LocalDate date</span><span class="s2">)</span>
+            <span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM creneau &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;WHERE id_terrain = ? AND date_creneau = ? ORDER BY heure_debut&quot;</span><span class="s2">;</span>
+        <span class="s0">return </span><span class="s1">lister</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">sql</span><span class="s2">, </span><span class="s1">idTerrain</span><span class="s2">, </span><span class="s1">date</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Creneaux reservables : DISPONIBLE, ou VERROUILLE mais dont le verrou a expire. */</span>
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Creneau</span><span class="s2">&gt; </span><span class="s1">findDisponibles</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idTerrain</span><span class="s2">, </span><span class="s1">LocalDate date</span><span class="s2">)</span>
+            <span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM creneau &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;WHERE id_terrain = ? AND date_creneau = ? &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;AND (statut = 'DISPONIBLE' OR (statut = 'VERROUILLE' AND verrou_jusqua &lt; NOW())) &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;ORDER BY heure_debut&quot;</span><span class="s2">;</span>
+        <span class="s0">return </span><span class="s1">lister</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">sql</span><span class="s2">, </span><span class="s1">idTerrain</span><span class="s2">, </span><span class="s1">date</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">Optional</span><span class="s2">&lt;</span><span class="s1">Creneau</span><span class="s2">&gt; </span><span class="s1">findById</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">id</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;SELECT &quot; </span><span class="s2">+ </span><span class="s1">COLONNES </span><span class="s2">+ </span><span class="s4">&quot; FROM creneau WHERE id = ?&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">id</span><span class="s2">);</span>
+            <span class="s0">try </span><span class="s2">(</span><span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+                <span class="s0">return </span><span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">() ? </span><span class="s1">Optional</span><span class="s2">.</span><span class="s1">of</span><span class="s2">(</span><span class="s1">mapper</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">)) : </span><span class="s1">Optional</span><span class="s2">.</span><span class="s1">empty</span><span class="s2">();</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/**</span>
+     <span class="s3">* Verrouillage ATOMIQUE contre la double reservation.</span>
+     <span class="s3">* Un seul UPDATE conditionnel : si 0 ligne est modifiee, un autre client a deja</span>
+     <span class="s3">* pris ou verrouille le creneau.</span>
+     <span class="s3">*</span>
+     <span class="s3">* </span><span class="s6">@return </span><span class="s3">true si le verrou est obtenu, false si le creneau est deja pris</span>
+     <span class="s3">*/</span>
+    <span class="s0">public boolean </span><span class="s1">verrouiller</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idCreneau</span><span class="s2">, </span><span class="s0">int </span><span class="s1">dureeMinutes</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE creneau &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;SET statut = 'VERROUILLE', verrou_jusqua = DATE_ADD(NOW(), INTERVAL ? MINUTE) &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;WHERE id = ? AND (statut = 'DISPONIBLE' &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;OR (statut = 'VERROUILLE' AND verrou_jusqua &lt; NOW()))&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">dureeMinutes</span><span class="s2">);</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">2</span><span class="s2">, </span><span class="s1">idCreneau</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeUpdate</span><span class="s2">() == </span><span class="s5">1</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** VERROUILLE -&gt; RESERVE (apres paiement reussi). */</span>
+    <span class="s0">public boolean </span><span class="s1">marquerReserve</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idCreneau</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE creneau SET statut = 'RESERVE', verrou_jusqua = NULL &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;WHERE id = ? AND statut = 'VERROUILLE' AND verrou_jusqua &gt;= NOW()&quot;</span><span class="s2">;</span>
+        <span class="s0">return </span><span class="s1">mettreAJour</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">sql</span><span class="s2">, </span><span class="s1">idCreneau</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** VERROUILLE ou RESERVE -&gt; DISPONIBLE (annulation, verrou abandonne). */</span>
+    <span class="s0">public boolean </span><span class="s1">liberer</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idCreneau</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE creneau SET statut = 'DISPONIBLE', verrou_jusqua = NULL &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;WHERE id = ? AND statut IN ('VERROUILLE', 'RESERVE')&quot;</span><span class="s2">;</span>
+        <span class="s0">return </span><span class="s1">mettreAJour</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">sql</span><span class="s2">, </span><span class="s1">idCreneau</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** DISPONIBLE -&gt; BLOQUE (maintenance, meteo : action de l'administrateur). */</span>
+    <span class="s0">public boolean </span><span class="s1">bloquer</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idCreneau</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE creneau SET statut = 'BLOQUE' WHERE id = ? AND statut = 'DISPONIBLE'&quot;</span><span class="s2">;</span>
+        <span class="s0">return </span><span class="s1">mettreAJour</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">sql</span><span class="s2">, </span><span class="s1">idCreneau</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** BLOQUE -&gt; DISPONIBLE. */</span>
+    <span class="s0">public boolean </span><span class="s1">debloquer</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idCreneau</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE creneau SET statut = 'DISPONIBLE' WHERE id = ? AND statut = 'BLOQUE'&quot;</span><span class="s2">;</span>
+        <span class="s0">return </span><span class="s1">mettreAJour</span><span class="s2">(</span><span class="s1">conn</span><span class="s2">, </span><span class="s1">sql</span><span class="s2">, </span><span class="s1">idCreneau</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/**</span>
+     <span class="s3">* Remet DISPONIBLE tous les creneaux dont le verrou a expire (RG-07).</span>
+     <span class="s3">* A appeler APRES avoir passe les reservations EN_ATTENTE correspondantes a EXPIREE.</span>
+     <span class="s3">*</span>
+     <span class="s3">* </span><span class="s6">@return </span><span class="s3">le nombre de creneaux liberes</span>
+     <span class="s3">*/</span>
+    <span class="s0">public int </span><span class="s1">libererVerrousExpires</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;UPDATE creneau SET statut = 'DISPONIBLE', verrou_jusqua = NULL &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;WHERE statut = 'VERROUILLE' AND verrou_jusqua &lt; NOW()&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s0">return </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeUpdate</span><span class="s2">();</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/**</span>
+     <span class="s3">* Insere un creneau s'il n'existe pas deja (generation des creneaux, BF-22).</span>
+     <span class="s3">*</span>
+     <span class="s3">* </span><span class="s6">@return </span><span class="s3">true si le creneau a ete cree, false s'il existait deja</span>
+     <span class="s3">*/</span>
+    <span class="s0">public boolean </span><span class="s1">insererSiAbsent</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">Creneau c</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">String sql </span><span class="s2">= </span><span class="s4">&quot;INSERT IGNORE INTO creneau (id_terrain, date_creneau, heure_debut, heure_fin) &quot;</span>
+                <span class="s2">+ </span><span class="s4">&quot;VALUES (?, ?, ?, ?)&quot;</span><span class="s2">;</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">c</span><span class="s2">.</span><span class="s1">getIdTerrain</span><span class="s2">());</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setDate</span><span class="s2">(</span><span class="s5">2</span><span class="s2">, </span><span class="s1">Date</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">c</span><span class="s2">.</span><span class="s1">getDateCreneau</span><span class="s2">()));</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setTime</span><span class="s2">(</span><span class="s5">3</span><span class="s2">, </span><span class="s1">Time</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">c</span><span class="s2">.</span><span class="s1">getHeureDebut</span><span class="s2">()));</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setTime</span><span class="s2">(</span><span class="s5">4</span><span class="s2">, </span><span class="s1">Time</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">c</span><span class="s2">.</span><span class="s1">getHeureFin</span><span class="s2">()));</span>
+            <span class="s0">return </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeUpdate</span><span class="s2">() == </span><span class="s5">1</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s7">// ---------- methodes internes ----------</span>
+
+    <span class="s0">private </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Creneau</span><span class="s2">&gt; </span><span class="s1">lister</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">String sql</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idTerrain</span><span class="s2">, </span><span class="s1">LocalDate date</span><span class="s2">)</span>
+            <span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Creneau</span><span class="s2">&gt; </span><span class="s1">resultat </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">idTerrain</span><span class="s2">);</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setDate</span><span class="s2">(</span><span class="s5">2</span><span class="s2">, </span><span class="s1">Date</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">date</span><span class="s2">));</span>
+            <span class="s0">try </span><span class="s2">(</span><span class="s1">ResultSet rs </span><span class="s2">= </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeQuery</span><span class="s2">()) {</span>
+                <span class="s0">while </span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">next</span><span class="s2">()) {</span>
+                    <span class="s1">resultat</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">mapper</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">));</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">resultat</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private boolean </span><span class="s1">mettreAJour</span><span class="s2">(</span><span class="s1">Connection conn</span><span class="s2">, </span><span class="s1">String sql</span><span class="s2">, </span><span class="s0">int </span><span class="s1">idCreneau</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">PreparedStatement ps </span><span class="s2">= </span><span class="s1">conn</span><span class="s2">.</span><span class="s1">prepareStatement</span><span class="s2">(</span><span class="s1">sql</span><span class="s2">)) {</span>
+            <span class="s1">ps</span><span class="s2">.</span><span class="s1">setInt</span><span class="s2">(</span><span class="s5">1</span><span class="s2">, </span><span class="s1">idCreneau</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">ps</span><span class="s2">.</span><span class="s1">executeUpdate</span><span class="s2">() == </span><span class="s5">1</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s3">/** Transforme une ligne SQL en objet Creneau. */</span>
+    <span class="s0">private </span><span class="s1">Creneau mapper</span><span class="s2">(</span><span class="s1">ResultSet rs</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">SQLException </span><span class="s2">{</span>
+        <span class="s1">Creneau c </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Creneau</span><span class="s2">();</span>
+        <span class="s1">c</span><span class="s2">.</span><span class="s1">setId</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s4">&quot;id&quot;</span><span class="s2">));</span>
+        <span class="s1">c</span><span class="s2">.</span><span class="s1">setIdTerrain</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getInt</span><span class="s2">(</span><span class="s4">&quot;id_terrain&quot;</span><span class="s2">));</span>
+        <span class="s1">c</span><span class="s2">.</span><span class="s1">setDateCreneau</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getDate</span><span class="s2">(</span><span class="s4">&quot;date_creneau&quot;</span><span class="s2">).</span><span class="s1">toLocalDate</span><span class="s2">());</span>
+        <span class="s1">c</span><span class="s2">.</span><span class="s1">setHeureDebut</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getTime</span><span class="s2">(</span><span class="s4">&quot;heure_debut&quot;</span><span class="s2">).</span><span class="s1">toLocalTime</span><span class="s2">());</span>
+        <span class="s1">c</span><span class="s2">.</span><span class="s1">setHeureFin</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getTime</span><span class="s2">(</span><span class="s4">&quot;heure_fin&quot;</span><span class="s2">).</span><span class="s1">toLocalTime</span><span class="s2">());</span>
+        <span class="s1">c</span><span class="s2">.</span><span class="s1">setStatut</span><span class="s2">(</span><span class="s1">StatutCreneau</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getString</span><span class="s2">(</span><span class="s4">&quot;statut&quot;</span><span class="s2">)));</span>
+        <span class="s1">Timestamp verrou </span><span class="s2">= </span><span class="s1">rs</span><span class="s2">.</span><span class="s1">getTimestamp</span><span class="s2">(</span><span class="s4">&quot;verrou_jusqua&quot;</span><span class="s2">);</span>
+        <span class="s1">c</span><span class="s2">.</span><span class="s1">setVerrouJusqua</span><span class="s2">(</span><span class="s1">verrou </span><span class="s2">== </span><span class="s0">null </span><span class="s2">? </span><span class="s0">null </span><span class="s2">: </span><span class="s1">verrou</span><span class="s2">.</span><span class="s1">toLocalDateTime</span><span class="s2">());</span>
+        <span class="s0">return </span><span class="s1">c</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>
